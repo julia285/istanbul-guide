@@ -2,8 +2,7 @@
   "nav": {
     "home": "Ana Sayfa",
     "events": "Etkinlikler",
-    "restaurants": "Restoranlar",
-    "cafes": "Kafeler"
+    "restaurants": "Restoranlar"
   },
   "home": {
     "title": "İstanbul Rehberi",
@@ -13,7 +12,6 @@
     "heroSubtitle": "Konserler, festivaller, restoranlar ve gizli mekanlar — otomatik olarak toplanır ve güncel tutulur, hiçbir şeyi kaçırmazsınız.",
     "exploreEvents": "Etkinlikleri keşfet",
     "exploreRestaurants": "Restoranları keşfet",
-    "exploreCafes": "Kafeleri keşfet",
     "sectionsTitle": "Şehrin her yönü için",
     "comingSoon": "Yakında"
   },
@@ -25,11 +23,13 @@
     "allCategories": "Tümü"
   },
   "restaurants": {
-    "title": "Restoranlar",
-    "subtitle": "Mahalle favorilerinden gizli mekanlara, nerede yenir",
+    "title": "Restoranlar ve Kafeler",
+    "subtitle": "Mahalle favorilerinden gizli mekanlara, nerede yenir ve içilir",
     "empty": "Henüz yayınlanan yok",
-    "emptyDetail": "Şu anda restoranları topluyoruz — kısa süre sonra tekrar bakın.",
+    "emptyDetail": "Şu anda restoranları ve kafeleri topluyoruz — kısa süre sonra tekrar bakın.",
     "allCuisines": "Tümü",
+    "typeAll": "Tümü",
+    "typeCafes": "Kafeler",
     "back": "Restoranlar",
     "address": "Adres",
     "cuisine": "Mutfak",
@@ -44,17 +44,6 @@
     "subtitle": "Mutfağa göre seçilmiş restoran koleksiyonları",
     "viewAll": "Tümünü gör"
   },
-  "cafes": {
-    "title": "Kafeler",
-    "subtitle": "İstanbul'da gerçek bir fincan kahve nerede içilir",
-    "empty": "Henüz yayınlanan yok",
-    "emptyDetail": "Şu anda kafeleri topluyoruz — kısa süre sonra tekrar bakın.",
-    "back": "Kafeler",
-    "address": "Adres",
-    "visitWebsite": "Web Sitesini Ziyaret Et",
-    "readSource": "Kaynağı oku",
-    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz."
-  },
   "sections": {
     "nightlife": "Gece Hayatı",
     "museums": "Müzeler",
@@ -67,8 +56,7 @@
     "published": "Yayında olanlar",
     "reviewQueue": "İncelemenizi bekleyenler",
     "rejected": "Yayınlanmayanlar",
-    "restaurants": "Restoranlar",
-    "cafes": "Kafeler",
+    "restaurants": "Restoranlar ve Kafeler",
     "collections": "Koleksiyonlar",
     "sources": "Veri kaynakları",
     "parserStatus": "Toplama durumu",

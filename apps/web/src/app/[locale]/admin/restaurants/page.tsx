@@ -14,11 +14,12 @@ const STATUS_STYLES: Record<string, string> = {
 
 export default async function AdminRestaurantsPage() {
   const places = await prisma.place.findMany({
-    where: { category: { slug: "restaurants" } },
+    where: { category: { slug: { in: ["restaurants", "cafes"] } } },
     orderBy: { createdAt: "desc" },
     include: {
       translations: { where: { locale: "en" } },
       district: { include: { translations: { where: { locale: "en" } } } },
+      category: true,
     },
   });
 
@@ -26,7 +27,7 @@ export default async function AdminRestaurantsPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Restaurants</h1>
+          <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Restaurants & Cafes</h1>
           <p className="mt-1 text-sm text-(--color-ink)/50">
             Everything published (or drafted) on the restaurants page.
           </p>
@@ -58,6 +59,9 @@ export default async function AdminRestaurantsPage() {
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[place.status] ?? ""}`}
                   >
                     {place.status}
+                  </span>
+                  <span className="rounded-full bg-(--color-teal-50) px-2.5 py-0.5 text-xs font-semibold text-(--color-teal-700)">
+                    {place.category.slug === "cafes" ? "Cafe" : "Restaurant"}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-(--color-ink)/40">

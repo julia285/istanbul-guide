@@ -5,8 +5,11 @@ import { Link } from "@/i18n/navigation";
 
 export const dynamic = "force-dynamic";
 
-// Cuisine tags are a subset of Tag, distinguished only by slug suffix —
-// same taxonomy-as-filter pattern as event categories, see taxonomy.ts.
+// Restaurants and cafes share this section (same Place model, just
+// different Category rows) rather than living behind a separate nav
+// item — same "fold it in" call as collections. "Cafes" gets its own
+// archive slug (/restaurants/cafes) so it's still a real, crawlable page.
+const PLACE_CATEGORY_SLUGS = ["restaurants", "cafes"];
 const CUISINE_TAG_SLUGS = ["turkish-cuisine", "italian-cuisine", "japanese-cuisine", "seafood"];
 
 export default async function RestaurantsPage({
@@ -26,7 +29,7 @@ export default async function RestaurantsPage({
     prisma.place.findMany({
       where: {
         status: "PUBLISHED",
-        category: { slug: "restaurants" },
+        category: { slug: { in: PLACE_CATEGORY_SLUGS } },
         ...(selectedCuisine ? { tags: { some: { tag: { slug: selectedCuisine } } } } : {}),
       },
       orderBy: { publishedAt: "desc" },
@@ -34,6 +37,7 @@ export default async function RestaurantsPage({
       include: {
         translations: { where: { locale } },
         district: { include: { translations: { where: { locale } } } },
+        category: { include: { translations: { where: { locale } } } },
         tags: { include: { tag: { include: { translations: { where: { locale } } } } } },
       },
     }),
@@ -51,7 +55,7 @@ export default async function RestaurantsPage({
       },
     }),
     prisma.district.findMany({
-      where: { places: { some: { status: "PUBLISHED", category: { slug: "restaurants" } } } },
+      where: { places: { some: { status: "PUBLISHED", category: { slug: { in: PLACE_CATEGORY_SLUGS } } } } },
       include: { translations: { where: { locale } } },
       orderBy: { slug: "asc" },
     }),
@@ -91,6 +95,21 @@ export default async function RestaurantsPage({
       )}
 
       <div className="mt-8 flex flex-wrap gap-2">
+        <Link
+          href="/restaurants"
+          className="rounded-full bg-(--color-teal-900) px-4 py-1.5 text-sm font-medium text-white transition"
+        >
+          {t("typeAll")}
+        </Link>
+        <Link
+          href="/restaurants/cafes"
+          className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-(--color-ink)/60 transition hover:bg-(--color-teal-50)"
+        >
+          {t("typeCafes")}
+        </Link>
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-2">
         <Link
           href="/restaurants"
           className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
@@ -141,6 +160,7 @@ export default async function RestaurantsPage({
           {restaurants.map((place) => {
             const translation = place.translations[0];
             const cuisineTag = place.tags.find(({ tag }) => CUISINE_TAG_SLUGS.includes(tag.slug));
+            const isCafe = place.category.slug === "cafes";
             const card = (
               <>
                 <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
@@ -155,6 +175,7 @@ export default async function RestaurantsPage({
                   <p className="mt-3 text-sm text-(--color-ink)/50">{place.addressText}</p>
                 )}
                 <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                  {isCafe ? `${place.category.translations[0]?.name ?? "Cafe"} · ` : ""}
                   {cuisineTag ? `${cuisineTag.tag.translations[0]?.name ?? cuisineTag.tag.slug} · ` : ""}
                   {place.district?.translations[0]?.name}
                 </p>

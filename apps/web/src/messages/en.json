@@ -2,8 +2,7 @@
   "nav": {
     "home": "Home",
     "events": "Events",
-    "restaurants": "Restaurants",
-    "cafes": "Cafes"
+    "restaurants": "Restaurants"
   },
   "home": {
     "title": "Istanbul Guide",
@@ -13,7 +12,6 @@
     "heroSubtitle": "Concerts, festivals, restaurants, and hidden gems — collected automatically and kept fresh, so you never miss what's on.",
     "exploreEvents": "Explore events",
     "exploreRestaurants": "Explore restaurants",
-    "exploreCafes": "Explore cafes",
     "sectionsTitle": "Built for every side of the city",
     "comingSoon": "Coming soon"
   },
@@ -25,11 +23,13 @@
     "allCategories": "All"
   },
   "restaurants": {
-    "title": "Restaurants",
-    "subtitle": "Where to eat, from neighborhood favorites to hidden gems",
+    "title": "Restaurants & Cafes",
+    "subtitle": "Where to eat and drink, from neighborhood favorites to hidden gems",
     "empty": "Nothing published yet",
-    "emptyDetail": "We're actively collecting restaurants right now — check back shortly.",
+    "emptyDetail": "We're actively collecting restaurants and cafes right now — check back shortly.",
     "allCuisines": "All",
+    "typeAll": "All",
+    "typeCafes": "Cafes",
     "back": "Restaurants",
     "address": "Address",
     "cuisine": "Cuisine",
@@ -44,17 +44,6 @@
     "subtitle": "Curated restaurant collections by cuisine",
     "viewAll": "View all"
   },
-  "cafes": {
-    "title": "Cafes",
-    "subtitle": "Where to get a real cup of coffee in Istanbul",
-    "empty": "Nothing published yet",
-    "emptyDetail": "We're actively collecting cafes right now — check back shortly.",
-    "back": "Cafes",
-    "address": "Address",
-    "visitWebsite": "Visit Website",
-    "readSource": "Read the source",
-    "sourceNote": "You'll be taken to the original source."
-  },
   "sections": {
     "nightlife": "Nightlife",
     "museums": "Museums",
@@ -67,8 +56,7 @@
     "published": "Live listings",
     "reviewQueue": "Needs your review",
     "rejected": "Not published",
-    "restaurants": "Restaurants",
-    "cafes": "Cafes",
+    "restaurants": "Restaurants & Cafes",
     "collections": "Collections",
     "sources": "Data sources",
     "parserStatus": "Collection status",
