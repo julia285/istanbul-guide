@@ -10,9 +10,10 @@ function urlFor(path: string, locale: string): string {
 
 // Every static, category/district archive, and individual content URL, for
 // both locales — the taxonomy-as-filter pages (events/[category],
-// restaurants/[district|cuisine]) are exactly the long-tail programmatic
-// SEO surface described in the architecture doc; a static list here keeps
-// this in sync with the fallback routes without a second source of truth.
+// restaurants/[district|cuisine], cafes/[district]) are exactly the
+// long-tail programmatic SEO surface described in the architecture doc; a
+// static list here keeps this in sync with the fallback routes without a
+// second source of truth.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [events, places, articles, categories, districts, cuisineTags] = await Promise.all([
     prisma.event.findMany({
@@ -21,7 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     prisma.place.findMany({
       where: { status: "PUBLISHED" },
-      select: { updatedAt: true, translations: { select: { locale: true, slug: true } } },
+      select: {
+        updatedAt: true,
+        category: { select: { slug: true } },
+        translations: { select: { locale: true, slug: true } },
+      },
     }),
     prisma.article.findMany({
       where: { status: "PUBLISHED" },
@@ -46,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: urlFor("", locale), changeFrequency: "daily", priority: 1 },
       { url: urlFor("/events", locale), changeFrequency: "hourly", priority: 0.9 },
       { url: urlFor("/restaurants", locale), changeFrequency: "daily", priority: 0.9 },
+      { url: urlFor("/cafes", locale), changeFrequency: "daily", priority: 0.8 },
       { url: urlFor("/collections", locale), changeFrequency: "weekly", priority: 0.6 },
     );
 
@@ -56,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push(
         { url: urlFor(`/events/${district.slug}`, locale), changeFrequency: "daily", priority: 0.6 },
         { url: urlFor(`/restaurants/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.6 },
+        { url: urlFor(`/cafes/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.5 },
       );
     }
     for (const tag of cuisineTags) {
@@ -74,9 +81,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
   for (const place of places) {
+    const basePath = place.category.slug === "cafes" ? "/cafes" : "/restaurants";
     for (const translation of place.translations) {
       entries.push({
-        url: urlFor(`/restaurants/${translation.slug}`, translation.locale),
+        url: urlFor(`${basePath}/${translation.slug}`, translation.locale),
         lastModified: place.updatedAt,
         changeFrequency: "weekly",
         priority: 0.7,

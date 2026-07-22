@@ -18,8 +18,6 @@ const STYLE_TAGS = [
   { slug: "new-opening", label: "New opening" },
   { slug: "michelin-starred", label: "Michelin-starred" },
   { slug: "rooftop", label: "Rooftop" },
-  { slug: "specialty-coffee", label: "Specialty coffee" },
-  { slug: "roastery", label: "Roastery" },
 ];
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -45,9 +43,9 @@ export default async function NewRestaurantPage({
   return (
     <div>
       <Link href="/admin/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
-        ← Restaurants & Cafes
+        ← Restaurants
       </Link>
-      <h1 className="font-display mt-3 text-2xl font-semibold text-(--color-teal-900)">Add a place</h1>
+      <h1 className="font-display mt-3 text-2xl font-semibold text-(--color-teal-900)">Add a restaurant</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         Enter real, verified facts — this goes straight onto the public site.
       </p>
@@ -59,20 +57,6 @@ export default async function NewRestaurantPage({
       )}
 
       <form action={createRestaurant} className="mt-6 max-w-2xl space-y-6">
-        <fieldset>
-          <legend className={labelClass}>Type</legend>
-          <div className="mt-2 flex gap-4">
-            <label className="flex items-center gap-1.5 text-sm text-(--color-ink)/70">
-              <input type="radio" name="type" value="restaurants" defaultChecked />
-              Restaurant
-            </label>
-            <label className="flex items-center gap-1.5 text-sm text-(--color-ink)/70">
-              <input type="radio" name="type" value="cafes" />
-              Cafe
-            </label>
-          </div>
-        </fieldset>
-
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label>
             <span className={labelClass}>Name (English)</span>
@@ -167,7 +151,7 @@ export default async function NewRestaurantPage({
           type="submit"
           className="rounded-full bg-(--color-terracotta-500) px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
         >
-          Save place
+          Save restaurant
         </button>
       </form>
     </div>

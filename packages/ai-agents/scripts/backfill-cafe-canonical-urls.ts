@@ -1,18 +1,19 @@
 import { prisma } from "@istanbul-guide/db";
 
-// Cafes used to live at /cafes/[slug]; that route was folded into
-// /restaurants/[slug] (same admin screen, same public section as
-// restaurants — see the layout.tsx nav change). The 3 cafes published
-// before the merge still have canonicalUrl pointing at the old path.
+// Cafes briefly lived at /restaurants/[slug] (folded in as a filter within
+// the restaurants section); that merge was undone — cafes are back to
+// their own /cafes/[slug] route, grouped with restaurants only in the nav
+// ("Food & Drink" dropdown), not in the URL structure. Point canonicalUrl
+// back at /cafes/ for the cafe rows still carrying the /restaurants/ value.
 const SITE_BASE_URL = process.env.SITE_BASE_URL ?? "https://istanbul-guide-delta.vercel.app";
 
 async function main(): Promise<void> {
   const translations = await prisma.placeTranslation.findMany({
-    where: { canonicalUrl: { contains: "/cafes/" }, place: { category: { slug: "cafes" } } },
+    where: { canonicalUrl: { contains: "/restaurants/" }, place: { category: { slug: "cafes" } } },
   });
 
   for (const translation of translations) {
-    const newUrl = `${SITE_BASE_URL}/${translation.locale}/restaurants/${translation.slug}`;
+    const newUrl = `${SITE_BASE_URL}/${translation.locale}/cafes/${translation.slug}`;
     await prisma.placeTranslation.update({
       where: { id: translation.id },
       data: { canonicalUrl: newUrl },

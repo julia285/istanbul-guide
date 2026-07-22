@@ -23,15 +23,12 @@ export async function createRestaurant(formData: FormData): Promise<void> {
   const website = String(formData.get("website") ?? "").trim() || undefined;
   const publishNow = formData.get("publishNow") === "on";
   const tagSlugs = formData.getAll("tags").map(String);
-  // Restaurants and cafes share this admin screen (same Place model, just
-  // a different Category) — the form's Type select picks which.
-  const categorySlug = formData.get("type") === "cafes" ? "cafes" : "restaurants";
 
   if (!nameEn || !nameTr || !descriptionEn || !descriptionTr) {
     redirect("/admin/restaurants/new?error=missing-fields");
   }
 
-  const category = await prisma.category.findUniqueOrThrow({ where: { slug: categorySlug } });
+  const category = await prisma.category.findUniqueOrThrow({ where: { slug: "restaurants" } });
   const tags = tagSlugs.length ? await prisma.tag.findMany({ where: { slug: { in: tagSlugs } } }) : [];
 
   const enSlug = slugify(nameEn);

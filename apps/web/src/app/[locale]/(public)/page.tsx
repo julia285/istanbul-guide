@@ -52,6 +52,12 @@ export default async function HomePage({
             >
               {t("exploreRestaurants")}
             </Link>
+            <Link
+              href="/cafes"
+              className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              {t("exploreCafes")}
+            </Link>
           </div>
         </div>
       </section>

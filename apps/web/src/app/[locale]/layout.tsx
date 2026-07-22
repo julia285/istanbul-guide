@@ -63,12 +63,26 @@ export default async function LocaleLayout({
                 >
                   {t("events")}
                 </Link>
-                <Link
-                  href="/restaurants"
-                  className="text-sm font-medium text-(--color-ink)/70 transition hover:text-(--color-teal-900)"
-                >
-                  {t("restaurants")}
-                </Link>
+                <details className="group relative">
+                  <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-(--color-ink)/70 transition hover:text-(--color-teal-900) marker:content-none [&::-webkit-details-marker]:hidden">
+                    {t("food")}
+                    <span aria-hidden className="text-[10px] transition group-open:rotate-180">▾</span>
+                  </summary>
+                  <div className="absolute left-0 top-full z-20 mt-2 flex min-w-[160px] flex-col gap-0.5 rounded-xl border border-black/5 bg-white p-2 shadow-lg">
+                    <Link
+                      href="/restaurants"
+                      className="rounded-lg px-3 py-2 text-sm text-(--color-ink)/70 transition hover:bg-(--color-sand-50) hover:text-(--color-teal-900)"
+                    >
+                      {t("restaurants")}
+                    </Link>
+                    <Link
+                      href="/cafes"
+                      className="rounded-lg px-3 py-2 text-sm text-(--color-ink)/70 transition hover:bg-(--color-sand-50) hover:text-(--color-teal-900)"
+                    >
+                      {t("cafes")}
+                    </Link>
+                  </div>
+                </details>
                 <LanguageSwitcher />
               </div>
             </nav>

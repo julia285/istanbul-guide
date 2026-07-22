@@ -9,7 +9,6 @@ export const dynamic = "force-dynamic";
 
 const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://istanbul-guide-delta.vercel.app";
 const CUISINE_TAG_SLUGS = ["turkish-cuisine", "italian-cuisine", "japanese-cuisine", "seafood"];
-const PLACE_CATEGORY_SLUGS = ["restaurants", "cafes"];
 
 async function getPlace(locale: string, slug: string) {
   const translation = await prisma.placeTranslation.findUnique({
@@ -30,10 +29,10 @@ async function getPlace(locale: string, slug: string) {
   return translation;
 }
 
-// Programmatic SEO: a slug that isn't an individual restaurant/cafe might
-// be a district, cuisine tag, or "cafes" itself — /restaurants/kadikoy,
-// /restaurants/italian-cuisine, and /restaurants/cafes are all real,
-// crawlable archive pages generated from taxonomy that already exists.
+// Programmatic SEO: a slug that isn't an individual restaurant might be a
+// district or cuisine tag — /restaurants/kadikoy and
+// /restaurants/italian-cuisine are real, crawlable archive pages generated
+// from taxonomy that already exists, not new content.
 async function getDistrictArchive(locale: string, slug: string) {
   const district = await prisma.district.findUnique({
     where: { slug },
@@ -42,11 +41,7 @@ async function getDistrictArchive(locale: string, slug: string) {
   if (!district) return null;
 
   const places = await prisma.place.findMany({
-    where: {
-      status: "PUBLISHED",
-      category: { slug: { in: PLACE_CATEGORY_SLUGS } },
-      districtId: district.id,
-    },
+    where: { status: "PUBLISHED", category: { slug: "restaurants" }, districtId: district.id },
     orderBy: { publishedAt: "desc" },
     take: 48,
     include: {
@@ -68,7 +63,7 @@ async function getCuisineArchive(locale: string, slug: string) {
   const places = await prisma.place.findMany({
     where: {
       status: "PUBLISHED",
-      category: { slug: { in: PLACE_CATEGORY_SLUGS } },
+      category: { slug: "restaurants" },
       tags: { some: { tag: { slug } } },
     },
     orderBy: { publishedAt: "desc" },
@@ -81,46 +76,8 @@ async function getCuisineArchive(locale: string, slug: string) {
   return { kind: "cuisine" as const, taxonomy: tag, places };
 }
 
-async function getCafesArchive(locale: string, slug: string) {
-  if (slug !== "cafes") return null;
-  const category = await prisma.category.findUnique({
-    where: { slug: "cafes" },
-    include: { translations: { where: { locale } } },
-  });
-  if (!category) return null;
-
-  const places = await prisma.place.findMany({
-    where: { status: "PUBLISHED", categoryId: category.id },
-    orderBy: { publishedAt: "desc" },
-    take: 48,
-    include: {
-      translations: { where: { locale } },
-      district: { include: { translations: { where: { locale } } } },
-    },
-  });
-  return { kind: "cafes" as const, taxonomy: category, places };
-}
-
 async function getArchive(locale: string, slug: string) {
-  return (
-    (await getDistrictArchive(locale, slug)) ??
-    (await getCuisineArchive(locale, slug)) ??
-    (await getCafesArchive(locale, slug))
-  );
-}
-
-function archiveTitle(
-  locale: string,
-  kind: "district" | "cuisine" | "cafes",
-  name: string,
-): string {
-  if (kind === "district") {
-    return locale === "tr" ? `${name}'de Restoranlar ve Kafeler` : `Restaurants & Cafes in ${name}`;
-  }
-  if (kind === "cafes") {
-    return locale === "tr" ? "İstanbul'da Kafeler" : "Cafes in Istanbul";
-  }
-  return locale === "tr" ? `İstanbul'da ${name}` : `Best ${name} in Istanbul`;
+  return (await getDistrictArchive(locale, slug)) ?? (await getCuisineArchive(locale, slug));
 }
 
 export async function generateMetadata({
@@ -146,8 +103,16 @@ export async function generateMetadata({
   const archive = await getArchive(locale, slug);
   if (!archive) return {};
   const name = archive.taxonomy.translations[0]?.name ?? slug;
+  const title =
+    archive.kind === "district"
+      ? locale === "tr"
+        ? `${name}'de Restoranlar`
+        : `Restaurants in ${name}, Istanbul`
+      : locale === "tr"
+        ? `İstanbul'da ${name}`
+        : `Best ${name} in Istanbul`;
   return {
-    title: archiveTitle(locale, archive.kind, name),
+    title,
     alternates: { canonical: `${SITE_BASE_URL}/${locale}/restaurants/${slug}` },
   };
 }
@@ -164,11 +129,12 @@ const PRICE_RANGE_SYMBOLS: Record<string, string> = {
   EXPENSIVE: "$$$",
 };
 
-// No SEO agent runs for restaurants/cafes (manually curated / admin-entered,
-// not pipeline-generated), so translation.schemaJsonLd is never populated —
-// build the Schema.org object deterministically from fields we already
-// have. @type follows the place's category: Restaurant vs CafeOrCoffeeShop.
-function buildPlaceJsonLd(
+// No SEO agent runs for restaurants (manually curated / admin-entered, not
+// pipeline-generated), so translation.schemaJsonLd is never populated —
+// build the Schema.org Restaurant object deterministically from fields we
+// already have, rather than leaving restaurant pages with no structured
+// data at all.
+function buildRestaurantJsonLd(
   translation: NonNullable<Awaited<ReturnType<typeof getPlace>>>,
 ): Record<string, unknown> {
   const { place } = translation;
@@ -179,7 +145,7 @@ function buildPlaceJsonLd(
 
   return {
     "@context": "https://schema.org",
-    "@type": place.category.slug === "cafes" ? "CafeOrCoffeeShop" : "Restaurant",
+    "@type": "Restaurant",
     name: translation.name,
     description: translation.description,
     url: translation.canonicalUrl ?? undefined,
@@ -211,7 +177,14 @@ function ArchivePage({
   archive: NonNullable<Awaited<ReturnType<typeof getArchive>>>;
 }) {
   const name = archive.taxonomy.translations[0]?.name ?? slug;
-  const title = archiveTitle(locale, archive.kind, name);
+  const title =
+    archive.kind === "district"
+      ? locale === "tr"
+        ? `${name}'de Restoranlar`
+        : `Restaurants in ${name}`
+      : locale === "tr"
+        ? `İstanbul'da ${name}`
+        : `Best ${name} in Istanbul`;
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
@@ -286,7 +259,7 @@ export default async function RestaurantDetailPage({
   const contact = place.contact as { website?: string } | null;
   const priceLabel = priceTierLabel(place.priceTier, t);
 
-  const jsonLd = translation.schemaJsonLd ?? buildPlaceJsonLd(translation);
+  const jsonLd = translation.schemaJsonLd ?? buildRestaurantJsonLd(translation);
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
@@ -301,9 +274,8 @@ export default async function RestaurantDetailPage({
       </h1>
 
       <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
-        {place.category.translations[0] && <span>{place.category.translations[0].name}</span>}
         {cuisineTags.map(({ tag }) => (
-          <span key={tag.id}>· {tag.translations[0]?.name ?? tag.slug}</span>
+          <span key={tag.id}>{tag.translations[0]?.name ?? tag.slug}</span>
         ))}
         {place.district?.translations[0] && <span>· {place.district.translations[0].name}</span>}
         {priceLabel && <span>· {priceLabel}</span>}
@@ -362,6 +334,10 @@ export default async function RestaurantDetailPage({
             </span>
           ))}
         </div>
+      )}
+
+      {place.category.translations[0] && (
+        <p className="mt-8 text-sm text-(--color-ink)/50">{place.category.translations[0].name}</p>
       )}
     </div>
   );
