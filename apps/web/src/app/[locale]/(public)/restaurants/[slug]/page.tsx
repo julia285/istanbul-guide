@@ -25,7 +25,9 @@ async function getPlace(locale: string, slug: string) {
   });
 
   if (!translation) return null;
-  if (translation.place.status !== "PUBLISHED") return null;
+  if (translation.place.status !== "PUBLISHED" || translation.place.category.slug !== "restaurants") {
+    return null;
+  }
   return translation;
 }
 
