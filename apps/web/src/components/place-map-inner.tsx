@@ -1,0 +1,63 @@
+"use client";
+
+import { useEffect } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+
+// Loaded from the CDN rather than bundled — Leaflet's default marker icons
+// resolve their image paths relative to the CSS file's location, which
+// breaks under Next.js's bundler. Simplest fix that doesn't fight the
+// bundler: point straight at the same version's files on unpkg.
+const DEFAULT_ICON = L.icon({
+  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+export interface PlaceMapPin {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  href: string;
+  categoryLabel: string;
+}
+
+const ISTANBUL_CENTER: [number, number] = [41.0082, 28.9784];
+
+function FitBounds({ pins }: { pins: PlaceMapPin[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (pins.length === 0) return;
+    const bounds = L.latLngBounds(pins.map((pin) => [pin.lat, pin.lng] as [number, number]));
+    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+  }, [pins, map]);
+  return null;
+}
+
+export default function PlaceMapInner({ pins }: { pins: PlaceMapPin[] }) {
+  return (
+    <MapContainer center={ISTANBUL_CENTER} zoom={12} scrollWheelZoom className="h-full w-full">
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <FitBounds pins={pins} />
+      {pins.map((pin) => (
+        <Marker key={pin.id} position={[pin.lat, pin.lng]} icon={DEFAULT_ICON}>
+          <Popup>
+            <a href={pin.href} className="font-semibold text-(--color-teal-900)">
+              {pin.name}
+            </a>
+            <div className="text-xs text-(--color-ink)/50">{pin.categoryLabel}</div>
+          </Popup>
+        </Marker>
+      ))}
+    </MapContainer>
+  );
+}

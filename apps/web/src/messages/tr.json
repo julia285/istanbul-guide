@@ -4,7 +4,8 @@
     "events": "Etkinlikler",
     "food": "Yeme İçme",
     "restaurants": "Restoranlar",
-    "cafes": "Kafeler"
+    "cafes": "Kafeler",
+    "map": "Harita"
   },
   "home": {
     "title": "İstanbul Rehberi",
@@ -55,6 +56,11 @@
     "visitWebsite": "Web Sitesini Ziyaret Et",
     "readSource": "Kaynağı oku",
     "sourceNote": "Orijinal kaynağa yönlendirileceksiniz."
+  },
+  "map": {
+    "title": "Harita",
+    "subtitle": "Sitedeki her restoran ve kafe, gerçek konumlarında",
+    "pinCount": "mekan gösteriliyor"
   },
   "sections": {
     "nightlife": "Gece Hayatı",

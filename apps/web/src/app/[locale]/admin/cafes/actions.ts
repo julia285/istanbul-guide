@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma, Prisma, type ContentStatus } from "@istanbul-guide/db";
-import { slugify } from "@istanbul-guide/shared";
+import { geocodeAddress, slugify } from "@istanbul-guide/shared";
 
 const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://istanbul-guide-delta.vercel.app";
 
@@ -30,6 +30,10 @@ export async function createCafe(formData: FormData): Promise<void> {
 
   const category = await prisma.category.findUniqueOrThrow({ where: { slug: "cafes" } });
   const tags = tagSlugs.length ? await prisma.tag.findMany({ where: { slug: { in: tagSlugs } } }) : [];
+  // Best-effort — the map page just skips places without coordinates, so a
+  // geocoding miss (or Nominatim being briefly unavailable) never blocks
+  // publishing.
+  const coords = addressText ? await geocodeAddress(addressText) : null;
 
   const enSlug = slugify(nameEn);
   const trSlug = slugify(nameTr);
@@ -43,6 +47,8 @@ export async function createCafe(formData: FormData): Promise<void> {
         districtId,
         priceTier,
         addressText,
+        lat: coords?.lat,
+        lng: coords?.lng,
         sourceUrl,
         contact: website ? { website } : undefined,
         status,

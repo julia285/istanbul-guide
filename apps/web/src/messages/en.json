@@ -4,7 +4,8 @@
     "events": "Events",
     "food": "Food & Drink",
     "restaurants": "Restaurants",
-    "cafes": "Cafes"
+    "cafes": "Cafes",
+    "map": "Map"
   },
   "home": {
     "title": "Istanbul Guide",
@@ -55,6 +56,11 @@
     "visitWebsite": "Visit Website",
     "readSource": "Read the source",
     "sourceNote": "You'll be taken to the original source."
+  },
+  "map": {
+    "title": "Map",
+    "subtitle": "Every restaurant and cafe on the site, plotted where they actually are",
+    "pinCount": "places shown"
   },
   "sections": {
     "nightlife": "Nightlife",

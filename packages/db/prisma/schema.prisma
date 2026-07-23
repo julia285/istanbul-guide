@@ -284,6 +284,13 @@ model Place {
   categoryId        String
   districtId        String?
   coordinates       Unsupported("geography(Point,4326)")?
+  // Plain lat/lng for map pins — the PostGIS `coordinates` column above is
+  // for future proper geospatial queries (nearby search); Prisma can't
+  // read/write an Unsupported type without raw SQL, and plotting markers
+  // doesn't need spatial indexing, so these plain floats are what the map
+  // page and admin geocoding actually use.
+  lat               Float?
+  lng               Float?
   priceTier         PriceTier?
   hours             Json?
   contact           Json?
