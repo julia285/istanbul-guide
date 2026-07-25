@@ -16,6 +16,7 @@ export const CATEGORIES = [
   { slug: "workshops", en: "Workshops", tr: "Atölyeler" },
   { slug: "restaurants", en: "Restaurants", tr: "Restoranlar" },
   { slug: "cafes", en: "Cafes", tr: "Kafeler" },
+  { slug: "museums", en: "Museums", tr: "Müzeler" },
 ] as const;
 
 export const DISTRICTS = [

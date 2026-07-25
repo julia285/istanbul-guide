@@ -11,7 +11,7 @@ export default async function HomePage({
   const t = await getTranslations("home");
   const s = await getTranslations("sections");
 
-  const comingSoon = [s("museums"), s("neighborhoodGuides"), s("dayTrips")];
+  const comingSoon = [s("neighborhoodGuides"), s("dayTrips")];
 
   return (
     <div>
@@ -77,6 +77,15 @@ export default async function HomePage({
             <span className="text-sm font-medium text-(--color-teal-900)">{s("hiddenGems")}</span>
             <span className="mt-1 block text-xs text-(--color-terracotta-500)">
               {locale === "tr" ? "Mekanları gör" : "See the spots"}
+            </span>
+          </Link>
+          <Link
+            href="/museums"
+            className="rounded-xl border border-black/10 bg-white px-4 py-5 text-center shadow-sm transition hover:shadow-md"
+          >
+            <span className="text-sm font-medium text-(--color-teal-900)">{s("museums")}</span>
+            <span className="mt-1 block text-xs text-(--color-terracotta-500)">
+              {locale === "tr" ? "Müzeleri gör" : "See the museums"}
             </span>
           </Link>
           {comingSoon.map((label) => (

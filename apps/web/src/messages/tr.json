@@ -4,7 +4,8 @@
     "events": "Etkinlikler",
     "food": "Yeme İçme",
     "restaurants": "Restoranlar",
-    "cafes": "Kafeler"
+    "cafes": "Kafeler",
+    "museums": "Müzeler"
   },
   "home": {
     "title": "İstanbul Rehberi",
@@ -65,6 +66,19 @@
     "subtitle": "Rehber kitaplarda yer almayan yerel favoriler",
     "empty": "Henüz etiketlenmiş bir yer yok",
     "emptyDetail": "Şu anda gizli mekanları buluyoruz — kısa süre sonra tekrar bakın."
+  },
+  "museums": {
+    "title": "Müzeler",
+    "subtitle": "Küçük, değerli ve çoğunlukla ana turist rotasının dışında kalan mekanlar",
+    "empty": "Henüz yayınlanan yok",
+    "emptyDetail": "Şu anda müzeleri topluyoruz — kısa süre sonra tekrar bakın.",
+    "back": "Müzeler",
+    "address": "Adres",
+    "visitWebsite": "Web Sitesini Ziyaret Et",
+    "readSource": "Kaynağı oku",
+    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz.",
+    "viewList": "Liste",
+    "viewMap": "Harita"
   },
   "sections": {
     "nightlife": "Gece Hayatı",
