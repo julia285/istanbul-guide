@@ -5,25 +5,40 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminReviewQueuePage() {
   const items = await prisma.reviewQueueItem.findMany({
-    where: { status: "PENDING", entityType: "event" },
+    where: { status: "PENDING", entityType: { in: ["event", "place"] } },
     orderBy: { createdAt: "asc" },
   });
 
-  const events = await prisma.event.findMany({
-    where: { id: { in: items.map((item) => item.entityId) } },
-    include: {
-      translations: { where: { locale: "en" } },
-      category: { include: { translations: { where: { locale: "en" } } } },
-      district: { include: { translations: { where: { locale: "en" } } } },
-    },
-  });
+  const eventIds = items.filter((item) => item.entityType === "event").map((item) => item.entityId);
+  const placeIds = items.filter((item) => item.entityType === "place").map((item) => item.entityId);
+
+  const [events, places] = await Promise.all([
+    prisma.event.findMany({
+      where: { id: { in: eventIds } },
+      include: {
+        translations: { where: { locale: "en" } },
+        category: { include: { translations: { where: { locale: "en" } } } },
+        district: { include: { translations: { where: { locale: "en" } } } },
+      },
+    }),
+    prisma.place.findMany({
+      where: { id: { in: placeIds } },
+      include: {
+        translations: { where: { locale: "en" } },
+        category: { include: { translations: { where: { locale: "en" } } } },
+        district: { include: { translations: { where: { locale: "en" } } } },
+      },
+    }),
+  ]);
   const eventById = new Map(events.map((event) => [event.id, event]));
+  const placeById = new Map(places.map((place) => [place.id, place]));
 
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Needs your review</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
-        Events the pipeline wasn&rsquo;t confident enough to auto-publish. Approve or reject each one.
+        Events and places the pipeline (or a manual curation pass) wasn&rsquo;t confident enough to
+        auto-publish. Approve or reject each one.
       </p>
 
       {items.length === 0 ? (
@@ -31,20 +46,23 @@ export default async function AdminReviewQueuePage() {
       ) : (
         <div className="mt-6 space-y-3">
           {items.map((item) => {
-            const event = eventById.get(item.entityId);
-            const translation = event?.translations[0];
-            const publishAction = resolveReviewItem.bind(null, item.id, item.entityId, "PUBLISHED");
-            const rejectAction = resolveReviewItem.bind(null, item.id, item.entityId, "REJECTED");
+            const entityType = item.entityType === "place" ? "place" : "event";
+            const event = entityType === "event" ? eventById.get(item.entityId) : undefined;
+            const place = entityType === "place" ? placeById.get(item.entityId) : undefined;
+            const entity = event ?? place;
+            const translation = entity?.translations[0];
+            const publishAction = resolveReviewItem.bind(null, item.id, entityType, item.entityId, "PUBLISHED");
+            const rejectAction = resolveReviewItem.bind(null, item.id, entityType, item.entityId, "REJECTED");
             return (
               <div key={item.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <span className="font-display text-base font-semibold text-(--color-teal-900)">
-                      {translation?.name ?? `(missing event ${item.entityId})`}
+                      {translation?.name ?? `(missing ${entityType} ${item.entityId})`}
                     </span>
                     <p className="mt-1 text-xs text-(--color-ink)/40">
-                      {event?.category.translations[0]?.name}
-                      {event?.district?.translations[0] ? ` · ${event.district.translations[0].name}` : ""}
+                      {entity?.category.translations[0]?.name}
+                      {entity?.district?.translations[0] ? ` · ${entity.district.translations[0].name}` : ""}
                       {event ? ` · ${new Date(event.startAt).toLocaleDateString("en-GB")}` : ""}
                       {typeof item.confidenceScore === "number"
                         ? ` · score ${item.confidenceScore.toFixed(2)}`

@@ -18,6 +18,7 @@ export default async function AdminLayout({
     ["/admin/rejected", t("rejected")],
     ["/admin/restaurants", t("restaurants")],
     ["/admin/cafes", t("cafes")],
+    ["/admin/museums", t("museums")],
     ["/admin/collections", t("collections")],
     ["/admin/sources", t("sources")],
     ["/admin/parser-status", t("parserStatus")],
