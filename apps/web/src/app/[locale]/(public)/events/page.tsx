@@ -35,6 +35,12 @@ export default async function EventsPage({
       },
     }),
     prisma.category.findMany({
+      // Category is shared with Place (restaurants/cafes categorize
+      // through the same table) — scope to categories that actually have
+      // a published event, so those Place-only categories never show up
+      // as dead filter pills here. Same pattern as the district filters
+      // on the restaurants/cafes pages.
+      where: { events: { some: { status: "PUBLISHED" } } },
       include: { translations: { where: { locale } } },
       orderBy: { slug: "asc" },
     }),
