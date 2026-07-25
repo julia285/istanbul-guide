@@ -60,6 +60,12 @@
     "viewList": "List",
     "viewMap": "Map"
   },
+  "hiddenGems": {
+    "title": "Hidden Gems",
+    "subtitle": "Local favorites that don't show up in the guidebooks",
+    "empty": "Nothing tagged yet",
+    "emptyDetail": "We're actively finding hidden gems right now — check back shortly."
+  },
   "sections": {
     "nightlife": "Nightlife",
     "museums": "Museums",

@@ -60,6 +60,12 @@
     "viewList": "Liste",
     "viewMap": "Harita"
   },
+  "hiddenGems": {
+    "title": "Gizli Mekanlar",
+    "subtitle": "Rehber kitaplarda yer almayan yerel favoriler",
+    "empty": "Henüz etiketlenmiş bir yer yok",
+    "emptyDetail": "Şu anda gizli mekanları buluyoruz — kısa süre sonra tekrar bakın."
+  },
   "sections": {
     "nightlife": "Gece Hayatı",
     "museums": "Müzeler",
