@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/empty-state";
+import { PlaceMap } from "@/components/place-map";
+import type { PlaceMapPin } from "@/components/place-map-inner";
 
 export const dynamic = "force-dynamic";
 
@@ -173,10 +175,12 @@ function ArchivePage({
   locale,
   slug,
   archive,
+  isMapView,
 }: {
   locale: string;
   slug: string;
   archive: NonNullable<Awaited<ReturnType<typeof getArchive>>>;
+  isMapView: boolean;
 }) {
   const name = archive.taxonomy.translations[0]?.name ?? slug;
   const title =
@@ -188,18 +192,57 @@ function ArchivePage({
         ? `İstanbul'da ${name}`
         : `Best ${name} in Istanbul`;
 
+  const pins: PlaceMapPin[] = archive.places
+    .map((place) => {
+      const translation = place.translations[0];
+      if (!translation || place.lat == null || place.lng == null) return null;
+      return {
+        id: place.id,
+        name: translation.name,
+        lat: place.lat,
+        lng: place.lng,
+        href: `/${locale}/restaurants/${translation.slug}`,
+        categoryLabel: place.district?.translations[0]?.name ?? "",
+      };
+    })
+    .filter((pin): pin is PlaceMapPin => pin !== null);
+
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
       <Link href="/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
         ← {locale === "tr" ? "Restoranlar" : "Restaurants"}
       </Link>
-      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-teal-900)">{title}</h1>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{title}</h1>
+        <div className="flex shrink-0 rounded-full border border-black/10 bg-white p-1">
+          <Link
+            href={`/restaurants/${slug}`}
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              !isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+            }`}
+          >
+            {locale === "tr" ? "Liste" : "List"}
+          </Link>
+          <Link
+            href={`/restaurants/${slug}?view=map`}
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+            }`}
+          >
+            {locale === "tr" ? "Harita" : "Map"}
+          </Link>
+        </div>
+      </div>
 
       {archive.places.length === 0 ? (
         <EmptyState
           title={locale === "tr" ? "Henüz yayınlanan yok" : "Nothing published yet"}
           detail=""
         />
+      ) : isMapView ? (
+        <div className="mt-8 h-[65vh] overflow-hidden rounded-2xl border border-black/5 shadow-sm">
+          <PlaceMap pins={pins} />
+        </div>
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {archive.places.map((place) => {
@@ -241,8 +284,10 @@ function ArchivePage({
 
 export default async function RestaurantDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<{ view?: string }>;
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -250,7 +295,10 @@ export default async function RestaurantDetailPage({
 
   if (!translation) {
     const archive = await getArchive(locale, slug);
-    if (archive) return <ArchivePage locale={locale} slug={slug} archive={archive} />;
+    if (archive) {
+      const { view } = await searchParams;
+      return <ArchivePage locale={locale} slug={slug} archive={archive} isMapView={view === "map"} />;
+    }
     notFound();
   }
 

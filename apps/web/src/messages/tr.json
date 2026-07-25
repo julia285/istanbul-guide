@@ -4,8 +4,7 @@
     "events": "Etkinlikler",
     "food": "Yeme İçme",
     "restaurants": "Restoranlar",
-    "cafes": "Kafeler",
-    "map": "Harita"
+    "cafes": "Kafeler"
   },
   "home": {
     "title": "İstanbul Rehberi",
@@ -39,7 +38,9 @@
     "priceExpensive": "$$$",
     "visitWebsite": "Web Sitesini Ziyaret Et",
     "readSource": "Kaynağı oku",
-    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz."
+    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz.",
+    "viewList": "Liste",
+    "viewMap": "Harita"
   },
   "collections": {
     "title": "İstanbul'un En İyileri",
@@ -55,12 +56,9 @@
     "address": "Adres",
     "visitWebsite": "Web Sitesini Ziyaret Et",
     "readSource": "Kaynağı oku",
-    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz."
-  },
-  "map": {
-    "title": "Harita",
-    "subtitle": "Sitedeki her restoran ve kafe, gerçek konumlarında",
-    "pinCount": "mekan gösteriliyor"
+    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz.",
+    "viewList": "Liste",
+    "viewMap": "Harita"
   },
   "sections": {
     "nightlife": "Gece Hayatı",

@@ -4,8 +4,7 @@
     "events": "Events",
     "food": "Food & Drink",
     "restaurants": "Restaurants",
-    "cafes": "Cafes",
-    "map": "Map"
+    "cafes": "Cafes"
   },
   "home": {
     "title": "Istanbul Guide",
@@ -39,7 +38,9 @@
     "priceExpensive": "$$$",
     "visitWebsite": "Visit Website",
     "readSource": "Read the source",
-    "sourceNote": "You'll be taken to the original source."
+    "sourceNote": "You'll be taken to the original source.",
+    "viewList": "List",
+    "viewMap": "Map"
   },
   "collections": {
     "title": "Best Of Istanbul",
@@ -55,12 +56,9 @@
     "address": "Address",
     "visitWebsite": "Visit Website",
     "readSource": "Read the source",
-    "sourceNote": "You'll be taken to the original source."
-  },
-  "map": {
-    "title": "Map",
-    "subtitle": "Every restaurant and cafe on the site, plotted where they actually are",
-    "pinCount": "places shown"
+    "sourceNote": "You'll be taken to the original source.",
+    "viewList": "List",
+    "viewMap": "Map"
   },
   "sections": {
     "nightlife": "Nightlife",

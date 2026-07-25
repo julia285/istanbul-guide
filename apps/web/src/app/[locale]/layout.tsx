@@ -83,12 +83,6 @@ export default async function LocaleLayout({
                     </Link>
                   </div>
                 </details>
-                <Link
-                  href="/map"
-                  className="text-sm font-medium text-(--color-ink)/70 transition hover:text-(--color-teal-900)"
-                >
-                  {t("map")}
-                </Link>
                 <LanguageSwitcher />
               </div>
             </nav>

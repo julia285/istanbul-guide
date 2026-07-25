@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { EmptyState } from "@/components/empty-state";
 import { Link } from "@/i18n/navigation";
+import { PlaceMap } from "@/components/place-map";
+import type { PlaceMapPin } from "@/components/place-map-inner";
 
 export const dynamic = "force-dynamic";
 
@@ -14,10 +16,11 @@ export default async function RestaurantsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ cuisine?: string }>;
+  searchParams: Promise<{ cuisine?: string; view?: string }>;
 }) {
   const { locale } = await params;
-  const { cuisine: selectedCuisine } = await searchParams;
+  const { cuisine: selectedCuisine, view } = await searchParams;
+  const isMapView = view === "map";
   setRequestLocale(locale);
   const t = await getTranslations("restaurants");
   const tc = await getTranslations("collections");
@@ -57,6 +60,21 @@ export default async function RestaurantsPage({
     }),
   ]);
 
+  const pins: PlaceMapPin[] = restaurants
+    .map((place) => {
+      const translation = place.translations[0];
+      if (!translation || place.lat == null || place.lng == null) return null;
+      return {
+        id: place.id,
+        name: translation.name,
+        lat: place.lat,
+        lng: place.lng,
+        href: `/${locale}/restaurants/${translation.slug}`,
+        categoryLabel: place.district?.translations[0]?.name ?? "",
+      };
+    })
+    .filter((pin): pin is PlaceMapPin => pin !== null);
+
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
       <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{t("title")}</h1>
@@ -90,34 +108,55 @@ export default async function RestaurantsPage({
         </div>
       )}
 
-      <div className="mt-8 flex flex-wrap gap-2">
-        <Link
-          href="/restaurants"
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-            !selectedCuisine
-              ? "bg-(--color-teal-900) text-white"
-              : "bg-white text-(--color-ink)/60 hover:bg-(--color-teal-50)"
-          }`}
-        >
-          {t("allCuisines")}
-        </Link>
-        {cuisineTags.map((tag) => {
-          const label = tag.translations[0]?.name ?? tag.slug;
-          const isActive = selectedCuisine === tag.slug;
-          return (
-            <Link
-              key={tag.id}
-              href={`/restaurants/${tag.slug}`}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                isActive
-                  ? "bg-(--color-teal-900) text-white"
-                  : "bg-white text-(--color-ink)/60 hover:bg-(--color-teal-50)"
-              }`}
-            >
-              {label}
-            </Link>
-          );
-        })}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/restaurants"
+            className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+              !selectedCuisine
+                ? "bg-(--color-teal-900) text-white"
+                : "bg-white text-(--color-ink)/60 hover:bg-(--color-teal-50)"
+            }`}
+          >
+            {t("allCuisines")}
+          </Link>
+          {cuisineTags.map((tag) => {
+            const label = tag.translations[0]?.name ?? tag.slug;
+            const isActive = selectedCuisine === tag.slug;
+            return (
+              <Link
+                key={tag.id}
+                href={`/restaurants/${tag.slug}`}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-(--color-teal-900) text-white"
+                    : "bg-white text-(--color-ink)/60 hover:bg-(--color-teal-50)"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="flex shrink-0 rounded-full border border-black/10 bg-white p-1">
+          <Link
+            href="/restaurants"
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              !isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+            }`}
+          >
+            {t("viewList")}
+          </Link>
+          <Link
+            href="/restaurants?view=map"
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+            }`}
+          >
+            {t("viewMap")}
+          </Link>
+        </div>
       </div>
 
       {districts.length > 0 && (
@@ -136,6 +175,10 @@ export default async function RestaurantsPage({
 
       {restaurants.length === 0 ? (
         <EmptyState title={t("empty")} detail={t("emptyDetail")} />
+      ) : isMapView ? (
+        <div className="mt-8 h-[65vh] overflow-hidden rounded-2xl border border-black/5 shadow-sm">
+          <PlaceMap pins={pins} />
+        </div>
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {restaurants.map((place) => {
