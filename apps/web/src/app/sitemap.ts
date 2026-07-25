@@ -52,6 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: urlFor("/events", locale), changeFrequency: "hourly", priority: 0.9 },
       { url: urlFor("/restaurants", locale), changeFrequency: "daily", priority: 0.9 },
       { url: urlFor("/cafes", locale), changeFrequency: "daily", priority: 0.8 },
+      { url: urlFor("/museums", locale), changeFrequency: "daily", priority: 0.7 },
+      { url: urlFor("/hidden-gems", locale), changeFrequency: "daily", priority: 0.7 },
       { url: urlFor("/collections", locale), changeFrequency: "weekly", priority: 0.6 },
     );
 
@@ -63,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: urlFor(`/events/${district.slug}`, locale), changeFrequency: "daily", priority: 0.6 },
         { url: urlFor(`/restaurants/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.6 },
         { url: urlFor(`/cafes/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.5 },
+        { url: urlFor(`/museums/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.5 },
       );
     }
     for (const tag of cuisineTags) {
@@ -81,7 +84,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
   for (const place of places) {
-    const basePath = place.category.slug === "cafes" ? "/cafes" : "/restaurants";
+    // Place category slugs (restaurants/cafes/museums/...) match their
+    // route folder 1:1 — deriving the path this way instead of an
+    // explicit if/else means a new Place category's pages are correct in
+    // the sitemap the moment its category exists, no edit needed here.
+    const basePath = `/${place.category.slug}`;
     for (const translation of place.translations) {
       entries.push({
         url: urlFor(`${basePath}/${translation.slug}`, translation.locale),
