@@ -80,6 +80,14 @@
     "viewList": "Liste",
     "viewMap": "Harita"
   },
+  "guides": {
+    "title": "Semt Rehberleri",
+    "subtitle": "Şehrin her bölgesi gerçekte nasıl, nereye gidilir",
+    "empty": "Henüz yayınlanan yok",
+    "emptyDetail": "Şu anda rehberler yazıyoruz — kısa süre sonra tekrar bakın.",
+    "back": "Semt Rehberleri",
+    "stops": "durak"
+  },
   "sections": {
     "nightlife": "Gece Hayatı",
     "museums": "Müzeler",

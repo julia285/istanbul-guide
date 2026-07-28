@@ -80,6 +80,14 @@
     "viewList": "List",
     "viewMap": "Map"
   },
+  "guides": {
+    "title": "Neighborhood Guides",
+    "subtitle": "What each part of the city is actually like, and where to go",
+    "empty": "Nothing published yet",
+    "emptyDetail": "We're actively writing guides right now — check back shortly.",
+    "back": "Neighborhood Guides",
+    "stops": "stops"
+  },
   "sections": {
     "nightlife": "Nightlife",
     "museums": "Museums",

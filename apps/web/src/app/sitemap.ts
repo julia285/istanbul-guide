@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     prisma.article.findMany({
       where: { status: "PUBLISHED" },
-      select: { updatedAt: true, translations: { select: { locale: true, slug: true } } },
+      select: { updatedAt: true, type: true, translations: { select: { locale: true, slug: true } } },
     }),
     // Category is shared between Event and Place ("restaurants"/"cafes" are
     // categories too, just never used on an Event) — restrict to
@@ -55,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: urlFor("/museums", locale), changeFrequency: "daily", priority: 0.7 },
       { url: urlFor("/hidden-gems", locale), changeFrequency: "daily", priority: 0.7 },
       { url: urlFor("/collections", locale), changeFrequency: "weekly", priority: 0.6 },
+      { url: urlFor("/guides", locale), changeFrequency: "weekly", priority: 0.6 },
     );
 
     for (const category of categories) {
@@ -99,9 +100,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
   for (const article of articles) {
+    // GUIDE articles live at /guides/[slug]; everything else (LISTICLE,
+    // NEWS) at /collections/[slug] — was previously hardcoded to
+    // /collections/ for every article type, which would have sitemapped
+    // guides at the wrong path now that GUIDE articles exist.
+    const basePath = article.type === "GUIDE" ? "/guides" : "/collections";
     for (const translation of article.translations) {
       entries.push({
-        url: urlFor(`/collections/${translation.slug}`, translation.locale),
+        url: urlFor(`${basePath}/${translation.slug}`, translation.locale),
         lastModified: article.updatedAt,
         changeFrequency: "weekly",
         priority: 0.5,
