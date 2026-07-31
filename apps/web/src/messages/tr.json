@@ -88,6 +88,16 @@
     "back": "Semt Rehberleri",
     "stops": "durak"
   },
+  "newsletter": {
+    "title": "Hiçbir şeyi kaçırmayın",
+    "subtitle": "İstanbul'un en iyi etkinlikleri, restoranları ve gizli mekanları haftalık özetle.",
+    "placeholder": "siz@email.com",
+    "button": "Abone ol",
+    "success": "Kaydınız alındı — hoş geldiniz.",
+    "alreadySubscribed": "Zaten abonesiniz.",
+    "invalid": "Geçerli bir e-posta adresi girin.",
+    "error": "Bir şeyler ters gitti — lütfen tekrar deneyin."
+  },
   "sections": {
     "nightlife": "Gece Hayatı",
     "museums": "Müzeler",

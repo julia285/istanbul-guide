@@ -88,6 +88,16 @@
     "back": "Neighborhood Guides",
     "stops": "stops"
   },
+  "newsletter": {
+    "title": "Never miss what's on",
+    "subtitle": "A weekly digest of Istanbul's best events, restaurants, and hidden gems.",
+    "placeholder": "you@email.com",
+    "button": "Subscribe",
+    "success": "You're in — welcome aboard.",
+    "alreadySubscribed": "You're already subscribed.",
+    "invalid": "That doesn't look like a valid email.",
+    "error": "Something went wrong — please try again."
+  },
   "sections": {
     "nightlife": "Nightlife",
     "museums": "Museums",

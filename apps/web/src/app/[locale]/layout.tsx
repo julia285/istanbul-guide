@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { NewsletterSignupForm } from "@/components/newsletter-signup-form";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -41,6 +42,7 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "nav" });
+  const n = await getTranslations({ locale, namespace: "newsletter" });
 
   return (
     <html lang={locale} className={`${inter.variable} ${fraunces.variable}`}>
@@ -94,8 +96,29 @@ export default async function LocaleLayout({
             </nav>
           </header>
           <main>{children}</main>
-          <footer className="mt-24 border-t border-black/5 py-10 text-center text-sm text-(--color-ink)/50">
-            Istanbul Guide — {new Date().getFullYear()}
+          <footer className="mt-24 border-t border-black/5 bg-white">
+            <div className="mx-auto max-w-5xl px-5 py-12">
+              <div className="mx-auto max-w-md text-center">
+                <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">{n("title")}</h2>
+                <p className="mt-1 text-sm text-(--color-ink)/60">{n("subtitle")}</p>
+                <div className="mt-4">
+                  <NewsletterSignupForm
+                    locale={locale}
+                    copy={{
+                      placeholder: n("placeholder"),
+                      button: n("button"),
+                      success: n("success"),
+                      alreadySubscribed: n("alreadySubscribed"),
+                      invalid: n("invalid"),
+                      error: n("error"),
+                    }}
+                  />
+                </div>
+              </div>
+              <p className="mt-10 text-center text-sm text-(--color-ink)/50">
+                Istanbul Guide — {new Date().getFullYear()}
+              </p>
+            </div>
           </footer>
         </NextIntlClientProvider>
       </body>
