@@ -297,6 +297,11 @@ model Place {
   status            ContentStatus                         @default(DRAFT)
   confidenceScore   Float?
   canonicalDedupeId String?
+  // Paid placement — featured places sort first on their category's list
+  // page and get a visual badge. featuredUntil lets a placement lapse on
+  // its own once a paid period ends, without a manual admin step.
+  featured          Boolean                               @default(false)
+  featuredUntil     DateTime?
   createdAt         DateTime                              @default(now())
   updatedAt         DateTime                              @updatedAt
   publishedAt       DateTime?
@@ -316,6 +321,7 @@ model Place {
   @@index([status])
   @@index([categoryId])
   @@index([districtId])
+  @@index([featured])
   @@map("places")
 }
 
@@ -400,6 +406,10 @@ model Event {
   missingFromSourceSince DateTime?
   status                 ContentStatus                         @default(DRAFT)
   confidenceScore        Float?
+  // Same paid-placement mechanism as Place.featured — see that field's
+  // comment.
+  featured               Boolean                               @default(false)
+  featuredUntil          DateTime?
   createdAt              DateTime                              @default(now())
   updatedAt              DateTime                              @updatedAt
   publishedAt            DateTime?
@@ -419,6 +429,7 @@ model Event {
   @@index([startAt])
   @@index([categoryId])
   @@index([districtId])
+  @@index([featured])
   @@map("events")
 }
 
@@ -680,4 +691,46 @@ model User {
   updatedAt  DateTime @updatedAt
 
   @@map("users")
+}
+
+// ---------------------------------------------------------------------------
+// Monetization: newsletter capture, business inquiries
+// ---------------------------------------------------------------------------
+
+// Plain capture, no confirmation flow — there's no transactional email
+// service wired up yet to send a confirmation link. unsubscribedAt is here
+// so a future unsubscribe link has somewhere to write to without a schema
+// change once real sending exists.
+model Subscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  locale         String?
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+
+  @@map("subscribers")
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+// Leads from the public "Get Featured" page — reviewed and closed
+// manually in /admin (see architecture doc Phase 4: "manual sales process
+// is fine initially"), not an automated payment flow.
+model Inquiry {
+  id           String        @id @default(cuid())
+  businessName String
+  contactName  String
+  email        String
+  phone        String?
+  entityType   String?
+  message      String
+  status       InquiryStatus @default(NEW)
+  createdAt    DateTime      @default(now())
+
+  @@index([status])
+  @@map("inquiries")
 }
