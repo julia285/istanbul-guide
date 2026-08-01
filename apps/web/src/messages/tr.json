@@ -98,6 +98,26 @@
     "invalid": "Geçerli bir e-posta adresi girin.",
     "error": "Bir şeyler ters gitti — lütfen tekrar deneyin."
   },
+  "getFeatured": {
+    "title": "Öne Çıkın",
+    "subtitle": "Restoranınızı, kafenizi, müzenizi veya etkinliğinizi Istanbul Guide okuyucularının önüne çıkarın.",
+    "explainer": "İşletmeniz hakkında aşağıya bilgi verin, öne çıkan yerleşim — listelerin üstünde öncelikli, \"Öne Çıkan\" rozetli bir yer — hakkında sizinle iletişime geçelim.",
+    "businessName": "İşletme adı",
+    "contactName": "Adınız",
+    "email": "E-posta",
+    "phone": "Telefon (opsiyonel)",
+    "entityType": "Nedir?",
+    "entityTypeRestaurant": "Restoran",
+    "entityTypeCafe": "Kafe",
+    "entityTypeMuseum": "Müze",
+    "entityTypeEvent": "Etkinlik",
+    "entityTypeOther": "Diğer",
+    "message": "Bize anlatın",
+    "submit": "Talebi gönder",
+    "success": "Teşekkürler — bilgilerinizi aldık, sizinle iletişime geçeceğiz.",
+    "invalid": "Lütfen işletme adı, adınız, geçerli bir e-posta ve mesaj girin.",
+    "error": "Bir şeyler ters gitti — lütfen tekrar deneyin."
+  },
   "sections": {
     "nightlife": "Gece Hayatı",
     "museums": "Müzeler",

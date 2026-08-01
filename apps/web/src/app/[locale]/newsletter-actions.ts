@@ -19,19 +19,19 @@ export async function subscribeToNewsletter(
     return { status: "invalid" };
   }
 
-  const existing = await prisma.subscriber.findUnique({ where: { email } });
-  if (existing) {
-    // Re-subscribing after a prior unsubscribe should work — nothing to
-    // send a confirmation for yet (no email service wired up), so this is
-    // just clearing the flag rather than a no-op.
-    if (existing.unsubscribedAt) {
-      await prisma.subscriber.update({ where: { email }, data: { unsubscribedAt: null } });
-      return { status: "success" };
-    }
-    return { status: "already-subscribed" };
-  }
-
   try {
+    const existing = await prisma.subscriber.findUnique({ where: { email } });
+    if (existing) {
+      // Re-subscribing after a prior unsubscribe should work — nothing to
+      // send a confirmation for yet (no email service wired up), so this is
+      // just clearing the flag rather than a no-op.
+      if (existing.unsubscribedAt) {
+        await prisma.subscriber.update({ where: { email }, data: { unsubscribedAt: null } });
+        return { status: "success" };
+      }
+      return { status: "already-subscribed" };
+    }
+
     await prisma.subscriber.create({ data: { email, locale } });
     return { status: "success" };
   } catch {

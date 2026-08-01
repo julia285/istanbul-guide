@@ -98,6 +98,26 @@
     "invalid": "That doesn't look like a valid email.",
     "error": "Something went wrong — please try again."
   },
+  "getFeatured": {
+    "title": "Get Featured",
+    "subtitle": "Put your restaurant, cafe, museum, or event in front of Istanbul Guide's readers.",
+    "explainer": "Tell us about your business below and we'll follow up about featured placement — priority spots at the top of listings, badged as Featured.",
+    "businessName": "Business name",
+    "contactName": "Your name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "entityType": "What is it?",
+    "entityTypeRestaurant": "Restaurant",
+    "entityTypeCafe": "Cafe",
+    "entityTypeMuseum": "Museum",
+    "entityTypeEvent": "Event",
+    "entityTypeOther": "Other",
+    "message": "Tell us about it",
+    "submit": "Send inquiry",
+    "success": "Thanks — we've got your details and will be in touch.",
+    "invalid": "Please fill in your business name, name, a valid email, and a message.",
+    "error": "Something went wrong — please try again."
+  },
   "sections": {
     "nightlife": "Nightlife",
     "museums": "Museums",
