@@ -5,7 +5,9 @@
     "food": "Food & Drink",
     "restaurants": "Restaurants",
     "cafes": "Cafes",
-    "museums": "Museums"
+    "museums": "Museums",
+    "privacy": "Privacy Policy",
+    "getFeatured": "Get Featured"
   },
   "home": {
     "title": "Istanbul Guide",
@@ -117,6 +119,12 @@
     "success": "Thanks — we've got your details and will be in touch.",
     "invalid": "Please fill in your business name, name, a valid email, and a message.",
     "error": "Something went wrong — please try again."
+  },
+  "cookieConsent": {
+    "message": "We use cookies for essential site function, and — only with your consent — to show ads.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "privacyLink": "Privacy Policy"
   },
   "sections": {
     "nightlife": "Nightlife",

@@ -7,6 +7,8 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { NewsletterSignupForm } from "@/components/newsletter-signup-form";
+import { CookieConsentBanner } from "@/components/cookie-consent-banner";
+import { AdSenseLoader } from "@/components/adsense-loader";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -43,6 +45,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "nav" });
   const n = await getTranslations({ locale, namespace: "newsletter" });
+  const c = await getTranslations({ locale, namespace: "cookieConsent" });
 
   return (
     <html lang={locale} className={`${inter.variable} ${fraunces.variable}`}>
@@ -115,11 +118,29 @@ export default async function LocaleLayout({
                   />
                 </div>
               </div>
-              <p className="mt-10 text-center text-sm text-(--color-ink)/50">
-                Istanbul Guide — {new Date().getFullYear()}
+              <p className="mt-10 flex flex-wrap items-center justify-center gap-x-3 text-center text-sm text-(--color-ink)/50">
+                <span>
+                  Istanbul Guide — {new Date().getFullYear()}
+                </span>
+                <Link href="/privacy" className="underline hover:text-(--color-teal-900)">
+                  {t("privacy")}
+                </Link>
+                <Link href="/get-featured" className="underline hover:text-(--color-teal-900)">
+                  {t("getFeatured")}
+                </Link>
               </p>
             </div>
           </footer>
+          <CookieConsentBanner
+            copy={{
+              message: c("message"),
+              accept: c("accept"),
+              reject: c("reject"),
+              privacyLink: c("privacyLink"),
+              privacyHref: `/${locale}/privacy`,
+            }}
+          />
+          <AdSenseLoader />
         </NextIntlClientProvider>
       </body>
     </html>

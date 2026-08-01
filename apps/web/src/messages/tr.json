@@ -5,7 +5,9 @@
     "food": "Yeme İçme",
     "restaurants": "Restoranlar",
     "cafes": "Kafeler",
-    "museums": "Müzeler"
+    "museums": "Müzeler",
+    "privacy": "Gizlilik Politikası",
+    "getFeatured": "Öne Çıkın"
   },
   "home": {
     "title": "İstanbul Rehberi",
@@ -117,6 +119,12 @@
     "success": "Teşekkürler — bilgilerinizi aldık, sizinle iletişime geçeceğiz.",
     "invalid": "Lütfen işletme adı, adınız, geçerli bir e-posta ve mesaj girin.",
     "error": "Bir şeyler ters gitti — lütfen tekrar deneyin."
+  },
+  "cookieConsent": {
+    "message": "Sitenin temel işlevleri için ve — yalnızca onayınızla — reklam göstermek için çerez kullanıyoruz.",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "privacyLink": "Gizlilik Politikası"
   },
   "sections": {
     "nightlife": "Gece Hayatı",
