@@ -21,6 +21,15 @@
     "sectionsTitle": "Şehrin her yönü için",
     "comingSoon": "Yakında"
   },
+  "today": {
+    "title": "Bugün nereye gidilir",
+    "subtitle": "Şehirde gerçekten olup bitenlerden seçilmiş etkinlikler",
+    "todayLabel": "Bugün",
+    "tomorrowLabel": "Yarın",
+    "seeAll": "Tüm etkinlikleri gör",
+    "empty": "Bu gün için henüz yayınlanan etkinlik yok",
+    "emptyDetail": "Başka bir güne bakın veya bu hafta olup bitenlerin tümüne göz atın."
+  },
   "events": {
     "title": "Etkinlikler",
     "subtitle": "Konserler, festivaller ve şehirde olup bitenler",

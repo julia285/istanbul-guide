@@ -21,6 +21,15 @@
     "sectionsTitle": "Built for every side of the city",
     "comingSoon": "Coming soon"
   },
+  "today": {
+    "title": "Where to go today",
+    "subtitle": "Real events, picked from what's actually happening in the city",
+    "todayLabel": "Today",
+    "tomorrowLabel": "Tomorrow",
+    "seeAll": "See all events",
+    "empty": "Nothing published for this day yet",
+    "emptyDetail": "Check another day, or browse everything happening this week."
+  },
   "events": {
     "title": "Events",
     "subtitle": "Concerts, festivals, and things happening around the city",
