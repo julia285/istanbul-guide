@@ -7,8 +7,13 @@ export const cleanedFactsSchema = z.object({
   name: z.string().min(1),
   venueName: z.string().optional(),
   addressText: z.string().optional(),
-  startAt: z.string().datetime().optional(),
-  endAt: z.string().datetime().optional(),
+  // { offset: true } — the Cleaner Agent's own system prompt tells it to
+  // assume Europe/Istanbul (+03:00) rather than convert to UTC, so the
+  // default offset-less .datetime() (Zod only accepts a "Z" suffix) was
+  // rejecting every real response. Discovered on this pipeline's first-ever
+  // live run once a funded API key existed to actually call it.
+  startAt: z.string().datetime({ offset: true }).optional(),
+  endAt: z.string().datetime({ offset: true }).optional(),
   isFree: z.boolean(),
   priceAmount: z.number().optional(),
   priceCurrency: z.string().optional(),
