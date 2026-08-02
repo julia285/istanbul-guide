@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import type { ZodSchema } from "zod";
+import type { ZodType } from "zod";
 
 let client: Anthropic | undefined;
 
@@ -33,7 +33,7 @@ export async function generateStructured<T>(opts: {
   model: ClaudeModel;
   system: string;
   prompt: string;
-  schema: ZodSchema<T>;
+  schema: ZodType<T, any, any>;
   toolName: string;
   toolDescription: string;
   maxTokens?: number;
