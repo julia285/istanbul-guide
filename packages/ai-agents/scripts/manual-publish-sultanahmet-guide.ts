@@ -5,8 +5,11 @@ import { slugify } from "@istanbul-guide/shared";
 // (see conversation 2026-08-30): a "landmarks" category is new — mosques,
 // palaces, cisterns, and parks don't fit "museums" (a ticketed-exhibition
 // category) or any existing category, so this adds one. Grand Bazaar and
-// Spice Bazaar reuse the existing "markets" category since that's exactly
-// what they are. Every fact below is well-established public history
+// Spice Bazaar also land under "landmarks" rather than the existing
+// "markets" taxonomy row — that category has no public Place route (it's
+// only ever been used for Event categorization, e.g. flea-market events),
+// so routing these historic bazaars through it would 404. Every fact below
+// is well-established public history
 // (opening dates, architects, function) — no web-search verification pass
 // was needed the way it was for the user's personal restaurant list, since
 // these are globally documented landmarks, not obscure local spots.
@@ -21,7 +24,7 @@ const LANDMARKS_CATEGORY = {
 
 interface ManualPlace {
   districtSlug: string;
-  categorySlug: "landmarks" | "markets";
+  categorySlug: "landmarks";
   priceTier: "FREE" | "MODERATE";
   tags: string[];
   addressText: string;
@@ -170,7 +173,7 @@ const PLACES: ManualPlace[] = [
   },
   {
     districtSlug: "fatih",
-    categorySlug: "markets",
+    categorySlug: "landmarks",
     priceTier: "FREE",
     tags: ["free", "tourist-friendly"],
     addressText: "Beyazıt Mah., Fatih",
@@ -193,7 +196,7 @@ const PLACES: ManualPlace[] = [
   },
   {
     districtSlug: "fatih",
-    categorySlug: "markets",
+    categorySlug: "landmarks",
     priceTier: "FREE",
     tags: ["free", "tourist-friendly"],
     addressText: "Rüstempaşa Mah., Fatih",
@@ -261,8 +264,6 @@ async function main(): Promise<void> {
     console.log(`created category: ${landmarksCategory.slug}`);
   }
 
-  const marketsCategory = await prisma.category.findUniqueOrThrow({ where: { slug: "markets" } });
-
   for (const item of PLACES) {
     const existing = await prisma.placeTranslation.findFirst({ where: { locale: "en", name: item.en.name } });
     if (existing) {
@@ -270,7 +271,7 @@ async function main(): Promise<void> {
       continue;
     }
 
-    const category = item.categorySlug === "landmarks" ? landmarksCategory : marketsCategory;
+    const category = landmarksCategory;
     const district = await prisma.district.findUnique({ where: { slug: item.districtSlug } });
     const tags = await prisma.tag.findMany({ where: { slug: { in: item.tags } } });
     const enSlug = slugify(item.en.name);
