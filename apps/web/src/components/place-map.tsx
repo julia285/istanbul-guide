@@ -15,6 +15,6 @@ const PlaceMapInner = dynamic(() => import("./place-map-inner"), {
   ),
 });
 
-export function PlaceMap({ pins }: { pins: PlaceMapPin[] }) {
-  return <PlaceMapInner pins={pins} />;
+export function PlaceMap({ pins, route }: { pins: PlaceMapPin[]; route?: boolean }) {
+  return <PlaceMapInner pins={pins} route={route} />;
 }

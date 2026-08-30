@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
+import { PlaceMap } from "@/components/place-map";
+import type { PlaceMapPin } from "@/components/place-map-inner";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +77,25 @@ export default async function GuideDetailPage({
   const { article } = translation;
   const t = await getTranslations("guides");
 
+  // Route-map pins: only Place stops carry lat/lng today (Event doesn't),
+  // so an Event-only guide simply renders without a map — the numbered
+  // list below still works regardless.
+  const pins: PlaceMapPin[] = article.items
+    .map((item) => {
+      const place = item.place;
+      const placeTranslation = place?.translations[0];
+      if (!place || !placeTranslation || place.lat == null || place.lng == null) return null;
+      return {
+        id: place.id,
+        name: placeTranslation.name,
+        lat: place.lat,
+        lng: place.lng,
+        href: `/${locale}/${place.category.slug}/${placeTranslation.slug}`,
+        categoryLabel: place.district?.translations[0]?.name ?? "",
+      };
+    })
+    .filter((pin): pin is PlaceMapPin => pin !== null);
+
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
       <Link href="/guides" className="text-sm font-medium text-(--color-teal-700) hover:underline">
@@ -88,6 +109,12 @@ export default async function GuideDetailPage({
       <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-(--color-ink)/80">
         {translation.body}
       </p>
+
+      {pins.length > 1 && (
+        <div className="mt-8 h-[50vh] overflow-hidden rounded-2xl border border-black/5 shadow-sm">
+          <PlaceMap pins={pins} route />
+        </div>
+      )}
 
       <ol className="mt-10 flex flex-col gap-4">
         {article.items.map((item, index) => {

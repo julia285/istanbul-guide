@@ -6,6 +6,7 @@
     "restaurants": "Restoranlar",
     "cafes": "Kafeler",
     "museums": "Müzeler",
+    "landmarks": "Tarihi Yerler",
     "privacy": "Gizlilik Politikası",
     "getFeatured": "Öne Çıkın"
   },
@@ -77,6 +78,19 @@
     "subtitle": "Rehber kitaplarda yer almayan yerel favoriler",
     "empty": "Henüz etiketlenmiş bir yer yok",
     "emptyDetail": "Şu anda gizli mekanları buluyoruz — kısa süre sonra tekrar bakın."
+  },
+  "landmarks": {
+    "title": "Tarihi Yerler",
+    "subtitle": "Tarihi yarımadadaki tarihi camiler, saraylar ve anıtlar",
+    "empty": "Henüz yayınlanan yok",
+    "emptyDetail": "Şu anda tarihi yerleri ekliyoruz — kısa süre sonra tekrar bakın.",
+    "back": "Tarihi Yerler",
+    "address": "Adres",
+    "visitWebsite": "Web Sitesini Ziyaret Et",
+    "readSource": "Kaynağı oku",
+    "sourceNote": "Orijinal kaynağa yönlendirileceksiniz.",
+    "viewList": "Liste",
+    "viewMap": "Harita"
   },
   "museums": {
     "title": "Müzeler",

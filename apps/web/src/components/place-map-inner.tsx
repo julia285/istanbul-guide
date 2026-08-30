@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -30,6 +30,18 @@ export interface PlaceMapPin {
 
 const ISTANBUL_CENTER: [number, number] = [41.0082, 28.9784];
 
+// Numbered pins for route mode — makes the walking order legible on the
+// map itself, matching the numbered stop list rendered alongside it.
+function numberedIcon(position: number): L.DivIcon {
+  return L.divIcon({
+    className: "",
+    html: `<div style="background:#c1502e;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 13px sans-serif;box-shadow:0 1px 4px rgba(0,0,0,0.4);border:2px solid #fff;">${position}</div>`,
+    iconSize: [26, 26],
+    iconAnchor: [13, 13],
+    popupAnchor: [0, -13],
+  });
+}
+
 function FitBounds({ pins }: { pins: PlaceMapPin[] }) {
   const map = useMap();
   useEffect(() => {
@@ -40,7 +52,7 @@ function FitBounds({ pins }: { pins: PlaceMapPin[] }) {
   return null;
 }
 
-export default function PlaceMapInner({ pins }: { pins: PlaceMapPin[] }) {
+export default function PlaceMapInner({ pins, route }: { pins: PlaceMapPin[]; route?: boolean }) {
   return (
     <MapContainer center={ISTANBUL_CENTER} zoom={12} scrollWheelZoom className="h-full w-full">
       <TileLayer
@@ -50,8 +62,18 @@ export default function PlaceMapInner({ pins }: { pins: PlaceMapPin[] }) {
         maxZoom={19}
       />
       <FitBounds pins={pins} />
-      {pins.map((pin) => (
-        <Marker key={pin.id} position={[pin.lat, pin.lng]} icon={DEFAULT_ICON}>
+      {route && pins.length > 1 && (
+        <Polyline
+          positions={pins.map((pin) => [pin.lat, pin.lng] as [number, number])}
+          pathOptions={{ color: "#c1502e", weight: 3, dashArray: "6 8" }}
+        />
+      )}
+      {pins.map((pin, index) => (
+        <Marker
+          key={pin.id}
+          position={[pin.lat, pin.lng]}
+          icon={route ? numberedIcon(index + 1) : DEFAULT_ICON}
+        >
           <Popup>
             <a href={pin.href} className="font-semibold text-(--color-teal-900)">
               {pin.name}

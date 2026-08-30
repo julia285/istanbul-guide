@@ -6,6 +6,7 @@
     "restaurants": "Restaurants",
     "cafes": "Cafes",
     "museums": "Museums",
+    "landmarks": "Landmarks",
     "privacy": "Privacy Policy",
     "getFeatured": "Get Featured"
   },
@@ -77,6 +78,19 @@
     "subtitle": "Local favorites that don't show up in the guidebooks",
     "empty": "Nothing tagged yet",
     "emptyDetail": "We're actively finding hidden gems right now — check back shortly."
+  },
+  "landmarks": {
+    "title": "Landmarks",
+    "subtitle": "Historic mosques, palaces, and monuments across the old city",
+    "empty": "Nothing published yet",
+    "emptyDetail": "We're actively adding landmarks right now — check back shortly.",
+    "back": "Landmarks",
+    "address": "Address",
+    "visitWebsite": "Visit Website",
+    "readSource": "Read the source",
+    "sourceNote": "You'll be taken to the original source.",
+    "viewList": "List",
+    "viewMap": "Map"
   },
   "museums": {
     "title": "Museums",

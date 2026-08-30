@@ -53,6 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: urlFor("/restaurants", locale), changeFrequency: "daily", priority: 0.9 },
       { url: urlFor("/cafes", locale), changeFrequency: "daily", priority: 0.8 },
       { url: urlFor("/museums", locale), changeFrequency: "daily", priority: 0.7 },
+      { url: urlFor("/landmarks", locale), changeFrequency: "daily", priority: 0.7 },
       { url: urlFor("/hidden-gems", locale), changeFrequency: "daily", priority: 0.7 },
       { url: urlFor("/collections", locale), changeFrequency: "weekly", priority: 0.6 },
       { url: urlFor("/guides", locale), changeFrequency: "weekly", priority: 0.6 },
@@ -67,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: urlFor(`/restaurants/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.6 },
         { url: urlFor(`/cafes/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.5 },
         { url: urlFor(`/museums/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.5 },
+        { url: urlFor(`/landmarks/${district.slug}`, locale), changeFrequency: "weekly", priority: 0.5 },
       );
     }
     for (const tag of cuisineTags) {
