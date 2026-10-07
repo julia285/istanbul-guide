@@ -66,3 +66,26 @@ export async function detailAlternates(
   const alternates = localeAlternates(locale, (l) => (slugs[l] ? `${section}/${slugs[l]}` : null));
   return storedCanonical ? { ...alternates, canonical: storedCanonical } : alternates;
 }
+
+// Schema.org ItemList for ordered roundups (collections, guides). `path` is
+// locale-less; items without a page of their own are listed by name only.
+export function itemListJsonLd(
+  locale: string,
+  name: string,
+  path: string,
+  items: { name: string; path: string | null }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    url: `${SITE_BASE_URL}/${locale}${path}`,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      ...(item.path ? { url: `${SITE_BASE_URL}/${locale}${item.path}` } : {}),
+    })),
+  };
+}

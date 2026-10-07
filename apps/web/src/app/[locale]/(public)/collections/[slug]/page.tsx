@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
-import { detailAlternates } from "@/lib/seo";
+import { detailAlternates, itemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -66,9 +66,22 @@ export default async function CollectionDetailPage({
 
   const { article } = translation;
   const t = await getTranslations("restaurants");
+  const jsonLd = itemListJsonLd(
+    locale,
+    translation.title,
+    `/collections/${slug}`,
+    article.items.flatMap((item) => {
+      const placeTranslation = item.place?.translations[0];
+      return placeTranslation
+        ? [{ name: placeTranslation.name, path: placeTranslation.slug ? `/restaurants/${placeTranslation.slug}` : null }]
+        : [];
+    }),
+  );
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
       <Link href="/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
         ← {t("back")}
       </Link>

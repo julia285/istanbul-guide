@@ -5,7 +5,7 @@ import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
 import { PlaceMap } from "@/components/place-map";
 import type { PlaceMapPin } from "@/components/place-map-inner";
-import { detailAlternates } from "@/lib/seo";
+import { detailAlternates, itemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -95,8 +95,25 @@ export default async function GuideDetailPage({
     })
     .filter((pin): pin is PlaceMapPin => pin !== null);
 
+  const jsonLd = itemListJsonLd(
+    locale,
+    translation.title,
+    `/guides/${slug}`,
+    article.items.flatMap((item) => {
+      const placeTranslation = item.place?.translations[0];
+      const eventTranslation = item.event?.translations[0];
+      if (item.place && placeTranslation) {
+        return [{ name: placeTranslation.name, path: `/${item.place.category.slug}/${placeTranslation.slug}` }];
+      }
+      if (eventTranslation) return [{ name: eventTranslation.name, path: `/events/${eventTranslation.slug}` }];
+      return [];
+    }),
+  );
+
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
       <Link href="/guides" className="text-sm font-medium text-(--color-teal-700) hover:underline">
         ← {t("back")}
       </Link>
