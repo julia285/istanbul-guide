@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { InquiryForm } from "@/components/inquiry-form";
+import { sectionMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return sectionMetadata(locale, "getFeatured", "/get-featured");
+}
 
 export default async function GetFeaturedPage({
   params,

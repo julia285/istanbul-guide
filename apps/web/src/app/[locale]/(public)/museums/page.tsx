@@ -1,11 +1,18 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { EmptyState } from "@/components/empty-state";
 import { Link } from "@/i18n/navigation";
 import { PlaceMap } from "@/components/place-map";
 import type { PlaceMapPin } from "@/components/place-map-inner";
+import { sectionMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return sectionMetadata(locale, "museums", "/museums");
+}
 
 export default async function MuseumsPage({
   params,

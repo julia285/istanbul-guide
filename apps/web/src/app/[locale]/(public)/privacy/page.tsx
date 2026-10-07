@@ -1,6 +1,14 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "nav" });
+  return { title: t("privacy"), alternates: localeAlternates(locale, () => "/privacy") };
+}
 
 // Deliberately not localized content-by-content (unlike the rest of the
 // site) — this is a legal/compliance page, and a literal, careful

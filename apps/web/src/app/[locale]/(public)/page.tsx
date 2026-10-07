@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/empty-state";
+import { localeAlternates } from "@/lib/seo";
 
 // Published events change whenever the AI pipeline publishes/updates one;
 // no time-based caching window makes sense for a "today" view.
@@ -24,6 +26,11 @@ function istanbulDayRange(offsetDays: number): { start: Date; end: Date; label: 
     end: new Date(Date.UTC(year, month, day + 1, -3, 0, 0)),
     label: new Date(Date.UTC(year, month, day, 12)),
   };
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: localeAlternates(locale, () => "") };
 }
 
 export default async function HomePage({

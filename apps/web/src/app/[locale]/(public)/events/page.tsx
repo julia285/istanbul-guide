@@ -1,14 +1,21 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { upcomingEventWhere } from "@istanbul-guide/shared";
 import { EmptyState } from "@/components/empty-state";
 import { Link } from "@/i18n/navigation";
+import { sectionMetadata } from "@/lib/seo";
 
 // Published events change whenever the AI pipeline publishes/updates one;
 // on-demand revalidation (revalidatePath, called by the Quality Agent at
 // publish time) supersedes a time-based window here — see architecture
 // doc section 10 (SEO Strategy).
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return sectionMetadata(locale, "events", "/events");
+}
 
 export default async function EventsPage({
   params,
