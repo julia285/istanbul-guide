@@ -6,10 +6,9 @@ import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/empty-state";
 import { PlaceMap } from "@/components/place-map";
 import type { PlaceMapPin } from "@/components/place-map-inner";
+import { SITE_BASE_URL } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
-
-const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://istanbul-guide-delta.vercel.app";
 
 async function getPlace(locale: string, slug: string) {
   const translation = await prisma.placeTranslation.findUnique({

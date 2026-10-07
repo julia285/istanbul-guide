@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@istanbul-guide/db";
 import { LOCALES } from "@istanbul-guide/shared";
-
-const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://istanbul-guide-delta.vercel.app";
+import { SITE_BASE_URL } from "@/lib/site-url";
 
 function urlFor(path: string, locale: string): string {
   return `${SITE_BASE_URL}/${locale}${path}`;

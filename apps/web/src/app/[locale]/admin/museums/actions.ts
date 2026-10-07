@@ -4,8 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma, Prisma, type ContentStatus } from "@istanbul-guide/db";
 import { geocodeAddress, slugify } from "@istanbul-guide/shared";
-
-const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://istanbul-guide-delta.vercel.app";
+import { SITE_BASE_URL } from "@/lib/site-url";
 
 export async function createMuseum(formData: FormData): Promise<void> {
   const nameEn = String(formData.get("nameEn") ?? "").trim();
