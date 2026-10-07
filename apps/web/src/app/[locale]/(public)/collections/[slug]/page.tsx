@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
+import { detailAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +46,7 @@ export async function generateMetadata({
   return {
     title: translation.metaTitle ?? translation.title,
     description: translation.metaDescription ?? undefined,
+    alternates: await detailAlternates(locale, "/collections", { articleId: translation.articleId }),
     openGraph: {
       title: translation.ogTitle ?? translation.metaTitle ?? translation.title,
       description: translation.ogDescription ?? translation.metaDescription ?? undefined,

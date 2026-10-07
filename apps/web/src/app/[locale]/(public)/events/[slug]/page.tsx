@@ -5,7 +5,7 @@ import { prisma } from "@istanbul-guide/db";
 import { upcomingEventWhere } from "@istanbul-guide/shared";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/empty-state";
-import { SITE_BASE_URL } from "@/lib/site-url";
+import { detailAlternates, localeAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -93,7 +93,7 @@ export async function generateMetadata({
       title: translation.metaTitle ?? translation.name,
       description: translation.metaDescription ?? undefined,
       keywords: translation.keywords,
-      alternates: translation.canonicalUrl ? { canonical: translation.canonicalUrl } : undefined,
+      alternates: await detailAlternates(locale, "/events", { eventId: translation.eventId }, translation.canonicalUrl),
       openGraph: {
         title: translation.ogTitle ?? translation.metaTitle ?? translation.name,
         description: translation.ogDescription ?? translation.metaDescription ?? undefined,
@@ -115,7 +115,7 @@ export async function generateMetadata({
         : `Events in ${name}, Istanbul`;
   return {
     title,
-    alternates: { canonical: `${SITE_BASE_URL}/${locale}/events/${slug}` },
+    alternates: localeAlternates(locale, () => `/events/${slug}`),
   };
 }
 

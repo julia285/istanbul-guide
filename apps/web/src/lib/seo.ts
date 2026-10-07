@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { prisma } from "@istanbul-guide/db";
 import { DEFAULT_LOCALE, LOCALES } from "@istanbul-guide/shared";
 import { SITE_BASE_URL } from "@/lib/site-url";
 
@@ -36,4 +37,32 @@ export async function sectionMetadata(locale: string, namespace: string, path: s
     alternates: localeAlternates(locale, () => path),
     openGraph: { title: t("title"), description: t("subtitle") },
   };
+}
+
+// Slug per locale for one entity — detail-page slugs are translated, so
+// hreflang has to look up the sibling translation's slug.
+export async function translatedSlugs(
+  entity: { placeId: string } | { eventId: string } | { articleId: string },
+): Promise<Record<string, string>> {
+  const select = { locale: true, slug: true } as const;
+  const rows =
+    "placeId" in entity
+      ? await prisma.placeTranslation.findMany({ where: { placeId: entity.placeId }, select })
+      : "eventId" in entity
+        ? await prisma.eventTranslation.findMany({ where: { eventId: entity.eventId }, select })
+        : await prisma.articleTranslation.findMany({ where: { articleId: entity.articleId }, select });
+  return Object.fromEntries(rows.map((row) => [row.locale, row.slug]));
+}
+
+// hreflang for a detail page under `section` (e.g. "/restaurants"), keeping
+// the translation's stored canonicalUrl when it has one.
+export async function detailAlternates(
+  locale: string,
+  section: string,
+  entity: Parameters<typeof translatedSlugs>[0],
+  storedCanonical?: string | null,
+): Promise<NonNullable<Metadata["alternates"]>> {
+  const slugs = await translatedSlugs(entity);
+  const alternates = localeAlternates(locale, (l) => (slugs[l] ? `${section}/${slugs[l]}` : null));
+  return storedCanonical ? { ...alternates, canonical: storedCanonical } : alternates;
 }

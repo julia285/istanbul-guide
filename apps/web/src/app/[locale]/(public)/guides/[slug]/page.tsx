@@ -5,7 +5,7 @@ import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
 import { PlaceMap } from "@/components/place-map";
 import type { PlaceMapPin } from "@/components/place-map-inner";
-import { SITE_BASE_URL } from "@/lib/site-url";
+import { detailAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +55,7 @@ export async function generateMetadata({
   return {
     title: translation.metaTitle ?? translation.title,
     description: translation.metaDescription ?? undefined,
-    alternates: { canonical: `${SITE_BASE_URL}/${locale}/guides/${slug}` },
+    alternates: await detailAlternates(locale, "/guides", { articleId: translation.articleId }),
     openGraph: {
       title: translation.ogTitle ?? translation.metaTitle ?? translation.title,
       description: translation.ogDescription ?? translation.metaDescription ?? undefined,

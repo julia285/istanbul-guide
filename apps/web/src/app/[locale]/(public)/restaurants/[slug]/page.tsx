@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/empty-state";
 import { PlaceMap } from "@/components/place-map";
 import type { PlaceMapPin } from "@/components/place-map-inner";
-import { SITE_BASE_URL } from "@/lib/site-url";
+import { detailAlternates, localeAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -96,7 +96,7 @@ export async function generateMetadata({
       title: translation.metaTitle ?? translation.name,
       description: translation.metaDescription ?? undefined,
       keywords: translation.keywords,
-      alternates: translation.canonicalUrl ? { canonical: translation.canonicalUrl } : undefined,
+      alternates: await detailAlternates(locale, "/restaurants", { placeId: translation.placeId }, translation.canonicalUrl),
       openGraph: {
         title: translation.ogTitle ?? translation.metaTitle ?? translation.name,
         description: translation.ogDescription ?? translation.metaDescription ?? undefined,
@@ -117,7 +117,7 @@ export async function generateMetadata({
         : `Best ${name} in Istanbul`;
   return {
     title,
-    alternates: { canonical: `${SITE_BASE_URL}/${locale}/restaurants/${slug}` },
+    alternates: localeAlternates(locale, () => `/restaurants/${slug}`),
   };
 }
 
