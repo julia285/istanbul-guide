@@ -81,6 +81,9 @@ function buildPriceHint(offer: SchemaOrgOffer | undefined): string | undefined {
 export abstract class HtmlJsonLdAdapter implements SourceAdapter {
   protected abstract readonly sourceName: string;
   protected readonly userAgent: string = DEFAULT_USER_AGENT;
+  // Overridable so fixture-backed tests (mocked fetch, nothing to be polite
+  // to) don't spend 300ms per event sleeping.
+  requestDelayMs: number = REQUEST_DELAY_MS;
 
   abstract discoverEventUrls(): Promise<string[]>;
 
@@ -193,7 +196,7 @@ export abstract class HtmlJsonLdAdapter implements SourceAdapter {
       if (record && this.validateEvent(record)) {
         records.push(record);
       }
-      await sleep(REQUEST_DELAY_MS);
+      await sleep(this.requestDelayMs);
     }
     return records;
   }

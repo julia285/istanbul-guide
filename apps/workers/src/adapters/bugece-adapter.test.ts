@@ -52,6 +52,7 @@ describe("BugeceAdapter", () => {
   beforeEach(() => {
     mockFetch();
     adapter = new BugeceAdapter({ listingUrls: [LISTING_URL] });
+    adapter.requestDelayMs = 0;
   });
 
   afterEach(() => {

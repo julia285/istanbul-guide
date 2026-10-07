@@ -47,6 +47,7 @@ describe("BubiletAdapter", () => {
   beforeEach(() => {
     mockFetch();
     adapter = new BubiletAdapter({ listingUrls: [LISTING_URL] });
+    adapter.requestDelayMs = 0;
   });
 
   afterEach(() => {
