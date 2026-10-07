@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm verify)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm test *)",
+      "Bash(pnpm lint *)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm smoke *)",
+      "Bash(pnpm db:check *)",
+      "Bash(pnpm --filter *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git cherry-pick *)",
+      "Bash(curl -s *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(*prisma migrate reset*)",
+      "Bash(*prisma db push --force-reset*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "N=$(command -v node || echo \"$HOME/.nvm/versions/node/v24.18.0/bin/node\"); \"$N\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/autopilot.mjs\" stop",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "N=$(command -v node || echo \"$HOME/.nvm/versions/node/v24.18.0/bin/node\"); \"$N\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/autopilot.mjs\" reset",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
