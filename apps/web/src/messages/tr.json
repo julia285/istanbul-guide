@@ -169,5 +169,11 @@
     "parserStatus": "Toplama durumu",
     "aiLogs": "Etkinlik günlüğü",
     "conflicts": "Veri çakışmaları"
+  },
+  "errorPage": {
+    "title": "Bu sayfa geçici olarak kullanılamıyor",
+    "detail": "Bizim tarafımızda bir sorun oluştu — genellikle birkaç dakika içinde düzelir.",
+    "retry": "Tekrar dene",
+    "home": "Ana sayfaya dön"
   }
 }

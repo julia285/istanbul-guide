@@ -169,5 +169,11 @@
     "parserStatus": "Collection status",
     "aiLogs": "Activity log",
     "conflicts": "Data conflicts"
+  },
+  "errorPage": {
+    "title": "This page is temporarily unavailable",
+    "detail": "Something went wrong on our side — usually this clears up within a few minutes.",
+    "retry": "Try again",
+    "home": "Go to the homepage"
   }
 }
