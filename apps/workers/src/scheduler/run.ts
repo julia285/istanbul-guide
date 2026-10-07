@@ -1,4 +1,5 @@
 import { prisma } from "@istanbul-guide/db";
+import { expirePastEvents } from "@istanbul-guide/ai-agents";
 import { runSource } from "./run-source.js";
 
 const TICK_MS = 60 * 1000; // scheduler wakes every minute; each source runs on its own intervalMinutes
@@ -6,6 +7,9 @@ const FAILURE_THRESHOLD = 3; // consecutive failures before auto-disabling publi
 
 async function tick(): Promise<void> {
   const now = new Date();
+  const expired = await expirePastEvents(now);
+  if (expired > 0) console.log(`[expiry] marked ${expired} past event(s) EXPIRED`);
+
   const allActive = await prisma.source.findMany({ where: { active: true } });
   const dueSources = allActive.filter((source) => {
     if (!source.lastRunAt) return true;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
+import { upcomingEventWhere } from "@istanbul-guide/shared";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/empty-state";
 import { SITE_BASE_URL } from "@/lib/site-url";
@@ -46,7 +47,7 @@ async function getCategoryArchive(locale: string, slug: string) {
   if (!category) return null;
 
   const events = await prisma.event.findMany({
-    where: { status: "PUBLISHED", categoryId: category.id },
+    where: { status: "PUBLISHED", categoryId: category.id, ...upcomingEventWhere() },
     orderBy: { startAt: "asc" },
     take: 48,
     include: {
@@ -65,7 +66,7 @@ async function getDistrictArchive(locale: string, slug: string) {
   if (!district) return null;
 
   const events = await prisma.event.findMany({
-    where: { status: "PUBLISHED", districtId: district.id },
+    where: { status: "PUBLISHED", districtId: district.id, ...upcomingEventWhere() },
     orderBy: { startAt: "asc" },
     take: 48,
     include: {

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
+import { upcomingEventWhere } from "@istanbul-guide/shared";
 import { EmptyState } from "@/components/empty-state";
 import { Link } from "@/i18n/navigation";
 
@@ -25,6 +26,7 @@ export default async function EventsPage({
     prisma.event.findMany({
       where: {
         status: "PUBLISHED",
+        ...upcomingEventWhere(),
         ...(selectedCategory ? { category: { slug: selectedCategory } } : {}),
       },
       orderBy: { startAt: "asc" },

@@ -6,3 +6,4 @@ export * from "./geocode.js";
 export * from "./locales.js";
 export * from "./normalized-record.js";
 export * from "./slugify.js";
+export * from "./event-timing.js";
