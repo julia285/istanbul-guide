@@ -2,7 +2,6 @@ import type { Source } from "@istanbul-guide/db";
 import type { SourceAdapter } from "./types.js";
 import { RssAdapter, rssSourceConfigSchema } from "./rss-adapter.js";
 import { BugeceAdapter, bugeceSourceConfigSchema } from "./bugece-adapter.js";
-import { BubiletAdapter, bubiletSourceConfigSchema } from "./bubilet-adapter.js";
 
 // API and SCRAPE sources are bespoke per-site (unlike RSS, which shares one
 // generic adapter class keyed by config) — keyed by Source.slug so adding
@@ -10,7 +9,8 @@ import { BubiletAdapter, bubiletSourceConfigSchema } from "./bubilet-adapter.js"
 // changes needed to the scheduler or AI pipeline.
 const SITE_ADAPTERS: Record<string, (scrapeConfig: unknown) => SourceAdapter> = {
   bugece: (scrapeConfig) => new BugeceAdapter(bugeceSourceConfigSchema.parse(scrapeConfig ?? {})),
-  bubilet: (scrapeConfig) => new BubiletAdapter(bubiletSourceConfigSchema.parse(scrapeConfig ?? {})),
+  // Bubilet is deliberately not registered: its terms forbid robots without
+  // written permission. Register BubiletAdapter again only once we have it.
 };
 
 export function buildAdapter(source: Source): SourceAdapter {
