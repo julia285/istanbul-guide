@@ -11,12 +11,13 @@ const SOURCES = [
     slug: "bugece",
     name: "BUGECE",
     baseUrl: "https://bugece.co",
-    type: "SCRAPE" as const,
+    type: "API" as const,
     // Ticket seller for its own listed events, not just an aggregator
     // pointing elsewhere — see Source.priority comment in schema.prisma.
     priority: 1,
     intervalMinutes: 720,
-    scrapeConfig: { listingUrls: ["https://bugece.co/en/browse/istanbul/events"] },
+    scrapeConfig: { city: "istanbul" },
+    active: true,
   },
   {
     slug: "bubilet",
@@ -26,6 +27,8 @@ const SOURCES = [
     priority: 1,
     intervalMinutes: 720,
     scrapeConfig: { listingUrls: ["https://www.bubilet.com.tr/istanbul"] },
+    // Off: Bubilet's terms forbid robots without written permission.
+    active: false,
   },
 ];
 
@@ -40,6 +43,7 @@ async function main(): Promise<void> {
         priority: source.priority,
         intervalMinutes: source.intervalMinutes,
         scrapeConfig: source.scrapeConfig,
+        active: source.active,
       },
     });
   }

@@ -84,7 +84,7 @@ Istanbul Guide — автоматически обновляемый конте�
 - FR-13 Мониторинг: sources, parser-status, conflicts, ai-logs, published, rejected.
 
 ### 4.3 Парсеры (`apps/workers`)
-- FR-20 Адаптеры: RSS (Yabangee), HTML JSON-LD (Bugece, Bubilet). Реестр — `src/adapters/registry.ts`.
+- FR-20 Адаптеры: RSS (Yabangee), публичный API BUGECE (только факты и ссылка на билет, без описаний и картинок). HTML JSON-LD адаптер Bubilet написан, но выключен: условия сайта запрещают роботов без письменного разрешения. Реестр — `src/adapters/registry.ts`.
 - FR-21 Идемпотентный upsert `RawListing` по `(sourceId, sourceExternalId)` + `contentHash`.
 - FR-22 Учёт здоровья источника и история запусков (`ParserRun`).
 - FR-23 `scripts/ingest-raw-listings.ts` — сбор без AI (когда ключа нет).

@@ -1,0 +1,181 @@
+{
+  "data": {
+    "totalHits": 6,
+    "hits": [
+      {
+        "_id": "6ad22718de41c400199ffe90",
+        "name": "Chris Avantgarde | Klein Phönix",
+        "start_time": "2026-12-05T18:00:00.000Z",
+        "end_time": "2026-12-06T02:00:00.000Z",
+        "venue": {
+          "name": "Klein Phönix"
+        },
+        "slug": "chris-avantgarde-or-klein-phonix-12-05-26--aa7099d6",
+        "city": {
+          "name": "Istanbul"
+        },
+        "_geo": {
+          "lat": 41.11887051028702,
+          "lng": 29.024402375651174
+        },
+        "music_categories": [
+          {
+            "name": "Melodic"
+          },
+          {
+            "name": "Techno"
+          },
+          {
+            "name": "House"
+          }
+        ],
+        "show_price": true,
+        "starting_from": 950
+      },
+      {
+        "_id": "6af0673de32384001991efa6",
+        "name": "Oscar and the Wolf I Star Under the Moon",
+        "start_time": "2026-12-12T13:00:00.000Z",
+        "end_time": "2026-12-12T21:00:00.000Z",
+        "venue": {
+          "name": "Ora Arena"
+        },
+        "slug": "oscar-and-the-wolf-i-star-under-the-moon-12-12-26--6b32f42d",
+        "city": {
+          "name": "Istanbul"
+        },
+        "_geo": {
+          "lat": 41.0414925,
+          "lng": 28.8850756
+        },
+        "music_categories": [
+          {
+            "name": "Indie"
+          },
+          {
+            "name": "Pop"
+          }
+        ],
+        "show_price": true,
+        "starting_from": 1500
+      },
+      {
+        "_id": "6a954d3cc45acc0019126eb0",
+        "name": "Alive Presents: NTO | Klein Phönix",
+        "start_time": "2026-12-19T18:00:00.000Z",
+        "end_time": "2026-12-20T02:00:00.000Z",
+        "venue": {
+          "name": "Klein Phönix"
+        },
+        "slug": "alive-presents-nto-or-klein-phonix-12-19-26--4d032393",
+        "city": {
+          "name": "Istanbul"
+        },
+        "_geo": {
+          "lat": 41.11887051028702,
+          "lng": 29.024402375651174
+        },
+        "music_categories": [
+          {
+            "name": "Melodic"
+          }
+        ],
+        "show_price": true,
+        "starting_from": 850
+      },
+      {
+        "_id": "6ad22718de41c400199ffe90",
+        "name": "Chris Avantgarde | Klein Phönix",
+        "start_time": "2026-12-05T18:00:00.000Z",
+        "end_time": "2026-12-06T02:00:00.000Z",
+        "venue": {
+          "name": "Klein Phönix"
+        },
+        "slug": "fixture-izmir--aaaaaaaa",
+        "city": {
+          "name": "Izmir"
+        },
+        "_geo": {
+          "lat": 41.11887051028702,
+          "lng": 29.024402375651174
+        },
+        "music_categories": [
+          {
+            "name": "Melodic"
+          },
+          {
+            "name": "Techno"
+          },
+          {
+            "name": "House"
+          }
+        ],
+        "show_price": true,
+        "starting_from": 950
+      },
+      {
+        "_id": "6ad22718de41c400199ffe90",
+        "name": "Chris Avantgarde | Klein Phönix",
+        "start_time": "2026-12-05T18:00:00.000Z",
+        "end_time": "2026-12-06T02:00:00.000Z",
+        "venue": {
+          "name": "Klein Phönix"
+        },
+        "slug": "fixture-cancelled--bbbbbbbb",
+        "city": {
+          "name": "Istanbul"
+        },
+        "_geo": {
+          "lat": 41.11887051028702,
+          "lng": 29.024402375651174
+        },
+        "music_categories": [
+          {
+            "name": "Melodic"
+          },
+          {
+            "name": "Techno"
+          },
+          {
+            "name": "House"
+          }
+        ],
+        "show_price": true,
+        "starting_from": 950,
+        "notice": {
+          "status": "cancelled"
+        }
+      },
+      {
+        "_id": "6ad22718de41c400199ffe90",
+        "name": "",
+        "start_time": "2026-12-05T18:00:00.000Z",
+        "end_time": "2026-12-06T02:00:00.000Z",
+        "venue": {
+          "name": "Klein Phönix"
+        },
+        "slug": "fixture-no-name--cccccccc",
+        "city": {
+          "name": "Istanbul"
+        },
+        "_geo": {
+          "lat": 41.11887051028702,
+          "lng": 29.024402375651174
+        },
+        "music_categories": [
+          {
+            "name": "Melodic"
+          },
+          {
+            "name": "Techno"
+          },
+          {
+            "name": "House"
+          }
+        ],
+        "show_price": true,
+        "starting_from": 950
+      }
+    ]
+  }
+}
