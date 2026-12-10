@@ -1,0 +1,22 @@
+name: Keep database awake
+
+# Supabase pauses a free-tier project after about 7 days without database
+# activity. One query a day through the site's health route prevents that,
+# and a failed run (non-200) emails the repository owner that the database
+# is unreachable. A project that is already paused still needs a manual
+# "Restore project" in the Supabase dashboard.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database through the site
+        run: >-
+          curl --fail --silent --show-error --max-time 60
+          --retry 2 --retry-delay 20 --retry-all-errors
+          https://istanbul-guide-delta.vercel.app/api/health
