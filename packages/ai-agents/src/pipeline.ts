@@ -20,6 +20,16 @@ export interface ProcessRawListingOptions {
   // stays "flowing to review" rather than either silently publishing
   // possibly-bad data or blocking ingestion entirely. Defaults to true.
   allowAutoPublish?: boolean;
+  // True for sources we only take bare facts from (see isFactsOnlySource):
+  // missing features/images are then expected and not scored against.
+  factsOnly?: boolean;
+}
+
+// API sources are read for facts only — name, time, venue, price and the
+// ticket link — never their descriptions or images (the BUGECE adapter is
+// the reference case). Callers pass this into ProcessRawListingOptions.
+export function isFactsOnlySource(source: { type: string }): boolean {
+  return source.type === "API";
 }
 
 async function logStep(
@@ -112,7 +122,12 @@ export async function processRawListing(
   });
   await logStep(rawListing.id, "seo", "ok");
 
-  const quality = scoreQuality(facts, categorization, record.images.length > 0);
+  const quality = scoreQuality(
+    facts,
+    categorization,
+    record.images.length > 0,
+    options.factsOnly ?? false,
+  );
   await logStep(rawListing.id, "quality", "ok", { confidenceScore: quality.score });
 
   // A source with auto-publish disabled (repeated failures — see

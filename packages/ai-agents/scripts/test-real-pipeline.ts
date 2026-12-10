@@ -1,5 +1,5 @@
 import { prisma } from "@istanbul-guide/db";
-import { processRawListing } from "../src/pipeline.js";
+import { isFactsOnlySource, processRawListing } from "../src/pipeline.js";
 
 // One-off proof run: picks one genuinely fresh raw listing and runs it
 // through the real AI pipeline (Cleaner -> Category -> Dedupe -> Writer ->
@@ -24,6 +24,7 @@ async function main(): Promise<void> {
 
   const outcome = await processRawListing(rawListing, "https://istanbul-guide-delta.vercel.app", {
     allowAutoPublish: rawListing.source.autoPublishEnabled,
+    factsOnly: isFactsOnlySource(rawListing.source),
   });
 
   console.log("\nPipeline outcome:", JSON.stringify(outcome, null, 2));

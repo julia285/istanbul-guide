@@ -22,25 +22,34 @@ export function scoreQuality(
   facts: CleanedFacts,
   categorization: Categorization,
   hasImage: boolean,
+  factsOnly = false,
 ): QualityResult {
-  const checks: Array<[boolean, number, string]> = [
-    [Boolean(facts.startAt), 0.3, "missing start date/time"],
-    [Boolean(categorization.districtSlug), 0.25, "district could not be determined"],
-    [facts.features.length > 0, 0.15, "no notable features extracted"],
-    [hasImage, 0.15, "no image available"],
-    [categorization.tagSlugs.length > 0, 0.15, "no tags assigned"],
+  // A facts-only source (read for bare facts, with no description or image
+  // taken by design — see isFactsOnlySource) can never yield features or an
+  // image, so those checks don't apply to it and the score is taken over
+  // the checks that do. For every other source all weights apply and sum
+  // to 1, so its scores are unchanged.
+  const checks: Array<[boolean, number, string, boolean]> = [
+    [Boolean(facts.startAt), 0.3, "missing start date/time", true],
+    [Boolean(categorization.districtSlug), 0.25, "district could not be determined", true],
+    [facts.features.length > 0, 0.15, "no notable features extracted", !factsOnly],
+    [hasImage, 0.15, "no image available", !factsOnly],
+    [categorization.tagSlugs.length > 0, 0.15, "no tags assigned", true],
   ];
 
-  let score = 0;
+  let passedWeight = 0;
+  let applicableWeight = 0;
   const reasons: string[] = [];
-  for (const [passed, weight, reasonIfFailed] of checks) {
+  for (const [passed, weight, reasonIfFailed, applies] of checks) {
+    if (!applies) continue;
+    applicableWeight += weight;
     if (passed) {
-      score += weight;
+      passedWeight += weight;
     } else {
       reasons.push(reasonIfFailed);
     }
   }
-  score = Math.round(score * 100) / 100;
+  const score = Math.round((passedWeight / applicableWeight) * 100) / 100;
 
   const decision: QualityDecision =
     score >= PUBLISH_THRESHOLD ? "PUBLISHED" : score >= REVIEW_THRESHOLD ? "REVIEW" : "REJECTED";

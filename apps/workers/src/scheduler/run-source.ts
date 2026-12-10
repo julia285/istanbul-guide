@@ -1,6 +1,6 @@
 import { prisma, type Source, type Prisma } from "@istanbul-guide/db";
 import { hashNormalizedRecord } from "@istanbul-guide/shared/content-hash";
-import { processRawListing } from "@istanbul-guide/ai-agents";
+import { isFactsOnlySource, processRawListing } from "@istanbul-guide/ai-agents";
 import { buildAdapter } from "../adapters/registry.js";
 
 // Matches the fallback convention used by the manual-publish scripts in
@@ -79,6 +79,7 @@ export async function runSource(source: Source): Promise<RunSourceResult> {
         // run.ts FAILURE_THRESHOLD) still gets its listings processed —
         // just never straight to PUBLISHED — until a human re-enables it.
         allowAutoPublish: source.autoPublishEnabled,
+        factsOnly: isFactsOnlySource(source),
       });
       if (outcome.status === "REJECTED") {
         rejected++;

@@ -1,5 +1,5 @@
 import { prisma } from "@istanbul-guide/db";
-import { processRawListing } from "../src/pipeline.js";
+import { isFactsOnlySource, processRawListing } from "../src/pipeline.js";
 
 // Runs every PENDING raw listing through the real AI pipeline — the first
 // full batch run against a funded ANTHROPIC_API_KEY. Mirrors what
@@ -24,6 +24,7 @@ async function main(): Promise<void> {
     try {
       const outcome = await processRawListing(rawListing, SITE_BASE_URL, {
         allowAutoPublish: rawListing.source.autoPublishEnabled,
+        factsOnly: isFactsOnlySource(rawListing.source),
       });
       counts[outcome.status] = (counts[outcome.status] ?? 0) + 1;
       console.log(`[${outcome.status}] ${rawListing.source.slug} — ${rawListing.sourceExternalId}`);
