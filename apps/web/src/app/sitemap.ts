@@ -3,6 +3,11 @@ import { prisma } from "@istanbul-guide/db";
 import { LOCALES } from "@istanbul-guide/shared";
 import { SITE_BASE_URL } from "@/lib/site-url";
 
+// Rendered per request, like every other database-backed route. Prerendered
+// at build time it made a paused database fail the whole deploy, and it went
+// stale between deploys.
+export const dynamic = "force-dynamic";
+
 function urlFor(path: string, locale: string): string {
   return `${SITE_BASE_URL}/${locale}${path}`;
 }
