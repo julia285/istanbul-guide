@@ -27,12 +27,16 @@ describe("scoreQuality", () => {
     expect(result).toEqual({ score: 1, decision: "PUBLISHED", reasons: [] });
   });
 
-  it("still sends a facts-only listing to review when core facts are missing", () => {
+  it("does not hold back a facts-only listing for lack of a district", () => {
     const noDistrict = scoreQuality(facts([]), categorization(null, ["live-music"]), false, true);
-    expect(noDistrict.decision).toBe("REVIEW");
-    expect(noDistrict.reasons).toEqual(["district could not be determined"]);
+    expect(noDistrict).toEqual({ score: 1, decision: "PUBLISHED", reasons: [] });
+    // Ordinary sources still need one.
+    expect(scoreQuality(facts(["x"]), categorization(null, ["live-music"]), true).decision).toBe("REVIEW");
+  });
 
+  it("still sends a facts-only listing to review when core facts are missing", () => {
     const noTags = scoreQuality(facts([]), categorization("besiktas", []), false, true);
     expect(noTags.decision).toBe("REVIEW");
+    expect(noTags.reasons).toEqual(["no tags assigned"]);
   });
 });

@@ -26,12 +26,15 @@ export function scoreQuality(
 ): QualityResult {
   // A facts-only source (read for bare facts, with no description or image
   // taken by design — see isFactsOnlySource) can never yield features or an
-  // image, so those checks don't apply to it and the score is taken over
-  // the checks that do. For every other source all weights apply and sum
+  // image, so those checks don't apply to it. Its district doesn't either:
+  // such sources name the venue and address themselves, and for BUGECE
+  // most venues can't be placed in one of our districts reliably (6 of the
+  // first 10 landed in review for that alone). The score is taken over the
+  // checks that do apply. For every other source all weights apply and sum
   // to 1, so its scores are unchanged.
   const checks: Array<[boolean, number, string, boolean]> = [
     [Boolean(facts.startAt), 0.3, "missing start date/time", true],
-    [Boolean(categorization.districtSlug), 0.25, "district could not be determined", true],
+    [Boolean(categorization.districtSlug), 0.25, "district could not be determined", !factsOnly],
     [facts.features.length > 0, 0.15, "no notable features extracted", !factsOnly],
     [hasImage, 0.15, "no image available", !factsOnly],
     [categorization.tagSlugs.length > 0, 0.15, "no tags assigned", true],

@@ -61,7 +61,7 @@ export async function processRawListing(
   const facts = await cleanRecord(record);
   await logStep(rawListing.id, "cleaner", "ok");
 
-  const categorization = await categorize(facts, record.districtHint);
+  const categorization = await categorize(facts, record.districtHint, record.coordinates);
   await logStep(rawListing.id, "category", "ok");
 
   if (!facts.startAt) {
