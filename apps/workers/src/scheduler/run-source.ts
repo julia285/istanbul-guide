@@ -17,9 +17,12 @@ export interface RunSourceResult {
   processingErrors: number;
 }
 
-export async function runSource(source: Source): Promise<RunSourceResult> {
+// `limit` caps how many records are processed — for trial runs that should
+// not spend the AI budget on a whole source at once.
+export async function runSource(source: Source, options: { limit?: number } = {}): Promise<RunSourceResult> {
   const adapter = buildAdapter(source);
-  const records = await adapter.collect();
+  const collected = await adapter.collect();
+  const records = options.limit ? collected.slice(0, options.limit) : collected;
 
   let created = 0;
   let updated = 0;
