@@ -26,7 +26,9 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @istanbul-guide/db generate
+      # The workspace packages resolve to their built dist/, which a fresh
+      # checkout doesn't have (this also runs `prisma generate`).
+      - run: pnpm --filter "@istanbul-guide/workers^..." build
       - name: Run due sources once
         run: pnpm --filter @istanbul-guide/workers exec tsx src/scheduler/run.ts --once
         env:
