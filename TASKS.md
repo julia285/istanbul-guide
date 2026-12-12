@@ -38,10 +38,10 @@ _(пусто)_
 
 ## HUMAN DECISION REQUIRED
 
-- [ ] **H-3** Где и как запускать парсеры по расписанию (ядро MVP, SPEC §8 п.2)
-  - Сейчас планировщик (`apps/workers`) нигде не задеплоен — весь контент добавлен руками.
-  - Варианты: (a) GitHub Actions cron 2×/день (бесплатно, проще всего, но не «долгоживущий контейнер» из D11); (b) Railway/Fly.io (~$5/мес); (c) Vercel Cron + serverless (против D11 из-за лимитов времени).
-  - Также: месячный лимит расходов на Anthropic API?
+- [ ] **H-3** Включить парсинг по расписанию (решено 2026-12-11: GitHub Actions, бесплатно)
+  - Готово: `.github/workflows/parse-sources.yml` (05:05 и 17:05 UTC), `intervalMinutes` = 660.
+  - Осталось владельцу: GitHub → репозиторий → Settings → Secrets and variables → Actions → New repository secret: `DATABASE_URL` и `ANTHROPIC_API_KEY` (значения из `packages/ai-agents/.env`). Затем Actions → Parse event sources → Run workflow для проверки.
+  - Также: месячный лимит расходов в консоли Anthropic (Settings → Limits).
 
 - [ ] **H-4** Архитектурный документ `~/.claude/plans/wild-hopping-pearl.md` отсутствует
   - Код ссылается на него («architecture doc section N»). Если копия есть — положите в репо как `docs/ARCHITECTURE.md`, агент сверит со SPEC. Если нет — SPEC.md считается главным источником.

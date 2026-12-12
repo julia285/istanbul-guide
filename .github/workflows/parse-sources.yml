@@ -1,0 +1,35 @@
+name: Parse event sources
+
+# Runs the scheduler once, twice a day (free: GitHub Actions). It does the
+# same work as the always-on loop in apps/workers: expire past events, then
+# run every active source that is due per its own `intervalMinutes`.
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+# DATABASE_URL and ANTHROPIC_API_KEY.
+on:
+  schedule:
+    - cron: "5 5,17 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: parse-sources
+  cancel-in-progress: false
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @istanbul-guide/db generate
+      - name: Run due sources once
+        run: pnpm --filter @istanbul-guide/workers exec tsx src/scheduler/run.ts --once
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SITE_BASE_URL: https://istanbul-guide-delta.vercel.app
