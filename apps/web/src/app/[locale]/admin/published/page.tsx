@@ -16,7 +16,7 @@ export default async function AdminPublishedPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Live listings</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Live listings</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         Every published event, soonest first. Restaurants and collections have their own screens.
       </p>
@@ -27,7 +27,7 @@ export default async function AdminPublishedPage() {
         <div className="mt-6 space-y-3">
           {events.map((event) => (
             <div key={event.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-              <span className="font-display text-base font-semibold text-(--color-teal-900)">
+              <span className="font-display text-base font-semibold text-(--color-dark-900)">
                 {event.translations[0]?.name ?? event.id}
               </span>
               <p className="mt-1 text-xs text-(--color-ink)/40">

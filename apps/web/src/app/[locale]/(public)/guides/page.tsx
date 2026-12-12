@@ -32,7 +32,7 @@ export default async function GuidesPage({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
-      <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{t("title")}</h1>
+      <h1 className="font-display text-3xl font-semibold text-(--color-dark-900)">{t("title")}</h1>
       <p className="mt-2 text-(--color-ink)/60">{t("subtitle")}</p>
 
       {guides.length === 0 ? (
@@ -48,13 +48,13 @@ export default async function GuidesPage({
                 className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
                 <Link href={`/guides/${translation.slug}`}>
-                  <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
+                  <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">
                     {translation.title}
                   </h2>
                   {translation.body && (
                     <p className="mt-1.5 line-clamp-3 text-sm text-(--color-ink)/60">{translation.body}</p>
                   )}
-                  <p className="mt-3 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                  <p className="mt-3 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
                     {article.items.length} {t("stops")}
                   </p>
                 </Link>

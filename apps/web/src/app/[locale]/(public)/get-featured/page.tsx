@@ -29,7 +29,7 @@ export default async function GetFeaturedPage({
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-14">
-      <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{t("title")}</h1>
+      <h1 className="font-display text-3xl font-semibold text-(--color-dark-900)">{t("title")}</h1>
       <p className="mt-2 text-(--color-ink)/60">{t("subtitle")}</p>
       <p className="mt-4 text-sm text-(--color-ink)/50">{t("explainer")}</p>
 

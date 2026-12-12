@@ -46,7 +46,7 @@ export function CookieConsentBanner({ copy }: { copy: Copy }) {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
         <p className="text-sm text-(--color-ink)/70">
           {copy.message}{" "}
-          <a href={copy.privacyHref} className="underline hover:text-(--color-teal-900)">
+          <a href={copy.privacyHref} className="underline hover:text-(--color-dark-900)">
             {copy.privacyLink}
           </a>
         </p>
@@ -54,14 +54,14 @@ export function CookieConsentBanner({ copy }: { copy: Copy }) {
           <button
             type="button"
             onClick={() => choose("rejected")}
-            className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-(--color-ink)/70 transition hover:bg-(--color-sand-50)"
+            className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-(--color-ink)/70 transition hover:bg-(--color-paper-50)"
           >
             {copy.reject}
           </button>
           <button
             type="button"
             onClick={() => choose("accepted")}
-            className="rounded-full bg-(--color-terracotta-500) px-4 py-2 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+            className="rounded-full bg-(--color-accent-500) px-4 py-2 text-sm font-semibold text-white transition hover:bg-(--color-accent-600)"
           >
             {copy.accept}
           </button>

@@ -152,10 +152,10 @@ function ArchivePage({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
-      <Link href="/events" className="text-sm font-medium text-(--color-teal-700) hover:underline">
+      <Link href="/events" className="text-sm font-medium text-(--color-dark-700) hover:underline">
         ← {locale === "tr" ? "Etkinlikler" : "Events"}
       </Link>
-      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-teal-900)">{title}</h1>
+      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-dark-900)">{title}</h1>
 
       {archive.events.length === 0 ? (
         <EmptyState
@@ -168,7 +168,7 @@ function ArchivePage({
             const translation = event.translations[0];
             const card = (
               <>
-                <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
+                <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">
                   {translation?.name ?? event.id}
                 </h2>
                 {translation?.description && (
@@ -176,7 +176,7 @@ function ArchivePage({
                     {translation.description}
                   </p>
                 )}
-                <p className="mt-3 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                <p className="mt-3 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
                   {new Date(event.startAt).toLocaleDateString(locale, {
                     weekday: "short",
                     month: "short",
@@ -230,21 +230,21 @@ export default async function EventDetailPage({
         />
       ) : null}
 
-      <Link href="/events" className="text-sm font-medium text-(--color-teal-700) hover:underline">
+      <Link href="/events" className="text-sm font-medium text-(--color-dark-700) hover:underline">
         ← {t("title")}
       </Link>
 
       {isExpired && (
-        <p className="mt-4 inline-block rounded-full bg-(--color-terracotta-100) px-3 py-1 text-xs font-medium text-(--color-terracotta-600)">
+        <p className="mt-4 inline-block rounded-full bg-(--color-accent-100) px-3 py-1 text-xs font-medium text-(--color-accent-600)">
           {locale === "tr" ? "Bu etkinlik sona erdi" : "This event has already happened"}
         </p>
       )}
 
-      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-teal-900) sm:text-4xl">
+      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-dark-900) sm:text-4xl">
         {translation.name}
       </h1>
 
-      <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+      <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
         <span>
           {new Date(event.startAt).toLocaleDateString(locale, {
             weekday: "long",
@@ -271,7 +271,7 @@ export default async function EventDetailPage({
               href={primaryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-(--color-terracotta-500) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+              className="inline-flex items-center gap-2 rounded-full bg-(--color-accent-500) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--color-accent-600)"
             >
               {event.ticketUrl
                 ? locale === "tr"
@@ -287,7 +287,7 @@ export default async function EventDetailPage({
                 href={event.sourceUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-medium text-(--color-teal-700) hover:underline"
+                className="text-sm font-medium text-(--color-dark-700) hover:underline"
               >
                 {locale === "tr" ? "Haberi oku" : "Read the article"}
               </a>
@@ -308,7 +308,7 @@ export default async function EventDetailPage({
           {event.tags.map(({ tag }) => (
             <span
               key={tag.id}
-              className="rounded-full bg-(--color-teal-50) px-3 py-1 text-xs font-medium text-(--color-teal-700)"
+              className="rounded-full bg-(--color-dark-50) px-3 py-1 text-xs font-medium text-(--color-dark-700)"
             >
               {tag.translations[0]?.name ?? tag.slug}
             </span>

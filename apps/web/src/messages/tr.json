@@ -36,7 +36,12 @@
     "subtitle": "Konserler, festivaller ve şehirde olup bitenler",
     "empty": "Henüz yayınlanan yok",
     "emptyDetail": "Şu anda etkinlikleri topluyoruz — kısa süre sonra tekrar bakın.",
-    "allCategories": "Tümü"
+    "allCategories": "Tümü",
+    "upNext": "Sıradaki",
+    "tonight": "Bu akşam",
+    "thisWeekend": "Bu hafta sonu",
+    "seeAll": "Tümünü gör",
+    "tickets": "Biletler organizatörde"
   },
   "restaurants": {
     "title": "Restoranlar",

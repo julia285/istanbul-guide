@@ -15,7 +15,7 @@ export default async function AdminAiLogsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Activity log</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Activity log</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         The last 100 steps the AI pipeline ran, most recent first.
       </p>
@@ -42,7 +42,7 @@ export default async function AdminAiLogsPage() {
                   <td className="px-4 py-2.5 text-xs text-(--color-ink)/50">
                     {log.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                   </td>
-                  <td className="px-4 py-2.5 font-medium text-(--color-teal-900)">{log.agentName}</td>
+                  <td className="px-4 py-2.5 font-medium text-(--color-dark-900)">{log.agentName}</td>
                   <td className="px-4 py-2.5 text-xs text-(--color-ink)/50">
                     {log.entityType}:{log.entityId.slice(0, 8)}…
                   </td>

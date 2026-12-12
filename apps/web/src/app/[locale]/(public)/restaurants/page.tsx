@@ -84,12 +84,12 @@ export default async function RestaurantsPage({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
-      <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{t("title")}</h1>
+      <h1 className="font-display text-3xl font-semibold text-(--color-dark-900)">{t("title")}</h1>
       <p className="mt-2 text-(--color-ink)/60">{t("subtitle")}</p>
 
       {collections.length > 0 && (
         <div className="mt-8">
-          <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">{tc("title")}</h2>
+          <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">{tc("title")}</h2>
           <p className="mt-1 text-sm text-(--color-ink)/60">{tc("subtitle")}</p>
           <ul className="mt-4 flex gap-4 overflow-x-auto pb-2">
             {collections.map((article) => {
@@ -101,10 +101,10 @@ export default async function RestaurantsPage({
                     href={`/collections/${translation.slug}`}
                     className="block rounded-2xl border border-black/5 bg-white p-4 shadow-sm transition hover:shadow-md"
                   >
-                    <h3 className="font-display text-base font-semibold text-(--color-teal-900)">
+                    <h3 className="font-display text-base font-semibold text-(--color-dark-900)">
                       {translation.title}
                     </h3>
-                    <p className="mt-2 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                    <p className="mt-2 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
                       {article.items.length} {tc("viewAll")}
                     </p>
                   </Link>
@@ -121,8 +121,8 @@ export default async function RestaurantsPage({
             href="/restaurants"
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
               !selectedCuisine
-                ? "bg-(--color-teal-900) text-white"
-                : "bg-white text-(--color-ink)/60 hover:bg-(--color-teal-50)"
+                ? "bg-(--color-dark-900) text-white"
+                : "bg-white text-(--color-ink)/60 hover:bg-(--color-dark-50)"
             }`}
           >
             {t("allCuisines")}
@@ -136,8 +136,8 @@ export default async function RestaurantsPage({
                 href={`/restaurants/${tag.slug}`}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
                   isActive
-                    ? "bg-(--color-teal-900) text-white"
-                    : "bg-white text-(--color-ink)/60 hover:bg-(--color-teal-50)"
+                    ? "bg-(--color-dark-900) text-white"
+                    : "bg-white text-(--color-ink)/60 hover:bg-(--color-dark-50)"
                 }`}
               >
                 {label}
@@ -150,7 +150,7 @@ export default async function RestaurantsPage({
           <Link
             href="/restaurants"
             className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-              !isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+              !isMapView ? "bg-(--color-dark-900) text-white" : "text-(--color-ink)/60"
             }`}
           >
             {t("viewList")}
@@ -158,7 +158,7 @@ export default async function RestaurantsPage({
           <Link
             href="/restaurants?view=map"
             className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-              isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+              isMapView ? "bg-(--color-dark-900) text-white" : "text-(--color-ink)/60"
             }`}
           >
             {t("viewMap")}
@@ -172,7 +172,7 @@ export default async function RestaurantsPage({
             <Link
               key={district.id}
               href={`/restaurants/${district.slug}`}
-              className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-(--color-ink)/60 transition hover:bg-(--color-teal-50)"
+              className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-(--color-ink)/60 transition hover:bg-(--color-dark-50)"
             >
               {district.translations[0]?.name ?? district.slug}
             </Link>
@@ -193,7 +193,7 @@ export default async function RestaurantsPage({
             const cuisineTag = place.tags.find(({ tag }) => CUISINE_TAG_SLUGS.includes(tag.slug));
             const card = (
               <>
-                <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
+                <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">
                   {translation?.name ?? place.id}
                 </h2>
                 {translation?.description && (
@@ -204,7 +204,7 @@ export default async function RestaurantsPage({
                 {place.addressText && (
                   <p className="mt-3 text-sm text-(--color-ink)/50">{place.addressText}</p>
                 )}
-                <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
                   {cuisineTag ? `${cuisineTag.tag.translations[0]?.name ?? cuisineTag.tag.slug} · ` : ""}
                   {place.district?.translations[0]?.name}
                 </p>

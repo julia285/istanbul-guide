@@ -1,23 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
 
-  /* Bosphorus teal + spice-market terracotta — warm, editorial, not "tech startup" */
-  --color-ink: #16211f;
-  --color-teal-50: #eef5f4;
-  --color-teal-100: #d3e6e3;
-  --color-teal-600: #14595a;
-  --color-teal-700: #0f4547;
-  --color-teal-900: #0a2e2f;
-  --color-terracotta-100: #f6e4d8;
-  --color-terracotta-500: #c1502e;
-  --color-terracotta-600: #a63f22;
-  --color-sand-50: #fbf7f1;
-  --color-sand-100: #f4ead9;
+  /* Poster look: black on white with one pink accent. */
+  --color-ink: #111111;
+  --color-dark-50: #f3f3f3;
+  --color-dark-100: #e6e6e6;
+  --color-dark-500: #4d4d4d;
+  --color-dark-600: #333333;
+  --color-dark-700: #1f1f1f;
+  --color-dark-900: #111111;
+  --color-accent-100: #ffd9e4;
+  --color-accent-500: #e0245e;
+  --color-accent-600: #bf1a4d;
+  --color-accent-700: #9c1440;
+  --color-paper-50: #ffffff;
+  --color-paper-100: #f4f4f4;
+}
+
+/* Syne reads as a poster at its heavy weights; headings ask for semibold. */
+@layer utilities {
+  .font-display.font-semibold {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
 }
 
 body {
-  @apply bg-(--color-sand-50) text-(--color-ink) antialiased;
+  @apply bg-(--color-paper-50) text-(--color-ink) antialiased;
 }

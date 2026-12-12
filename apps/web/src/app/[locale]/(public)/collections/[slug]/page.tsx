@@ -82,11 +82,11 @@ export default async function CollectionDetailPage({
     <div className="mx-auto max-w-3xl px-5 py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <Link href="/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
+      <Link href="/restaurants" className="text-sm font-medium text-(--color-dark-700) hover:underline">
         ← {t("back")}
       </Link>
 
-      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-teal-900) sm:text-4xl">
+      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-dark-900) sm:text-4xl">
         {translation.title}
       </h1>
 
@@ -102,10 +102,10 @@ export default async function CollectionDetailPage({
           const card = (
             <>
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-xl font-semibold text-(--color-terracotta-500)">
+                <span className="font-display text-xl font-semibold text-(--color-accent-500)">
                   {index + 1}
                 </span>
-                <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
+                <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">
                   {placeTranslation.name}
                 </h2>
               </div>

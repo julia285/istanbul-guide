@@ -21,7 +21,7 @@ export default async function ConflictsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Data conflicts</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Data conflicts</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         When two sources report the same event with different facts, the higher-priority source
         wins automatically — these are the disagreements, in case something needs a second look.
@@ -36,7 +36,7 @@ export default async function ConflictsPage() {
         <ul className="mt-6 space-y-3">
           {conflicts.map((row) => (
             <li key={row.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-              <p className="font-display font-semibold text-(--color-teal-900)">
+              <p className="font-display font-semibold text-(--color-dark-900)">
                 {row.event.translations[0]?.name ?? row.eventId}
               </p>
               <p className="mt-1 text-xs text-(--color-ink)/50">
@@ -45,7 +45,7 @@ export default async function ConflictsPage() {
               <dl className="mt-3 space-y-1">
                 {Object.entries(row.conflictingFields as Record<string, unknown>).map(([field, value]) => (
                   <div key={field} className="flex gap-2 text-sm">
-                    <dt className="font-medium text-(--color-terracotta-600)">{field}:</dt>
+                    <dt className="font-medium text-(--color-accent-600)">{field}:</dt>
                     <dd className="text-(--color-ink)/70">{String(value)}</dd>
                   </div>
                 ))}

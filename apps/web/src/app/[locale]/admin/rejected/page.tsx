@@ -23,7 +23,7 @@ export default async function AdminRejectedPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Not published</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Not published</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         Events and places the pipeline or a reviewer rejected — kept for reference, not shown on the site.
       </p>
@@ -35,7 +35,7 @@ export default async function AdminRejectedPage() {
           {events.map((event) => (
             <div key={event.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="font-display text-base font-semibold text-(--color-teal-900)">
+                <span className="font-display text-base font-semibold text-(--color-dark-900)">
                   {event.translations[0]?.name ?? event.id}
                 </span>
                 <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-700">
@@ -51,7 +51,7 @@ export default async function AdminRejectedPage() {
           {places.map((place) => (
             <div key={place.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="font-display text-base font-semibold text-(--color-teal-900)">
+                <span className="font-display text-base font-semibold text-(--color-dark-900)">
                   {place.translations[0]?.name ?? place.id}
                 </span>
                 <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-700">

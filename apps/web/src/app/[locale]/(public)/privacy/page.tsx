@@ -98,13 +98,13 @@ export default async function PrivacyPolicyPage({
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-14">
-      <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{content.title}</h1>
+      <h1 className="font-display text-3xl font-semibold text-(--color-dark-900)">{content.title}</h1>
       <p className="mt-2 text-sm text-(--color-ink)/50">{content.updated}</p>
 
       <div className="mt-8 space-y-8">
         {content.sections.map((section) => (
           <div key={section.heading}>
-            <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">{section.heading}</h2>
+            <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">{section.heading}</h2>
             <p className="mt-2 text-sm leading-relaxed text-(--color-ink)/70">{section.body}</p>
           </div>
         ))}

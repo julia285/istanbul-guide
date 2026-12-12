@@ -21,7 +21,7 @@ export default async function ParserStatusPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Collection status</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Collection status</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         The last {runs.length} times a source was checked for new content.
       </p>

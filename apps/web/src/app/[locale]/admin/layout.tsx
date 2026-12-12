@@ -27,10 +27,10 @@ export default async function AdminLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-(--color-sand-50)">
+    <div className="min-h-screen bg-(--color-paper-50)">
       <div className="mx-auto grid max-w-5xl grid-cols-[200px_1fr] gap-10 px-5 py-10">
         <aside>
-          <p className="mb-4 px-3 font-display text-sm font-semibold text-(--color-teal-900)">
+          <p className="mb-4 px-3 font-display text-sm font-semibold text-(--color-dark-900)">
             Site manager
           </p>
           <nav className="space-y-0.5">
@@ -38,7 +38,7 @@ export default async function AdminLayout({
               <Link
                 key={href}
                 href={href}
-                className="block rounded-lg px-3 py-2 text-sm text-(--color-ink)/70 transition hover:bg-white hover:text-(--color-teal-900)"
+                className="block rounded-lg px-3 py-2 text-sm text-(--color-ink)/70 transition hover:bg-white hover:text-(--color-dark-900)"
               >
                 {label}
               </Link>

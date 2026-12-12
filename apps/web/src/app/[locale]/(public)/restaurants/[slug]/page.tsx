@@ -209,16 +209,16 @@ function ArchivePage({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
-      <Link href="/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
+      <Link href="/restaurants" className="text-sm font-medium text-(--color-dark-700) hover:underline">
         ← {locale === "tr" ? "Restoranlar" : "Restaurants"}
       </Link>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{title}</h1>
+        <h1 className="font-display text-3xl font-semibold text-(--color-dark-900)">{title}</h1>
         <div className="flex shrink-0 rounded-full border border-black/10 bg-white p-1">
           <Link
             href={`/restaurants/${slug}`}
             className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-              !isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+              !isMapView ? "bg-(--color-dark-900) text-white" : "text-(--color-ink)/60"
             }`}
           >
             {locale === "tr" ? "Liste" : "List"}
@@ -226,7 +226,7 @@ function ArchivePage({
           <Link
             href={`/restaurants/${slug}?view=map`}
             className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-              isMapView ? "bg-(--color-teal-900) text-white" : "text-(--color-ink)/60"
+              isMapView ? "bg-(--color-dark-900) text-white" : "text-(--color-ink)/60"
             }`}
           >
             {locale === "tr" ? "Harita" : "Map"}
@@ -249,7 +249,7 @@ function ArchivePage({
             const translation = place.translations[0];
             const card = (
               <>
-                <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
+                <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">
                   {translation?.name ?? place.id}
                 </h2>
                 {translation?.description && (
@@ -261,7 +261,7 @@ function ArchivePage({
                   <p className="mt-3 text-sm text-(--color-ink)/50">{place.addressText}</p>
                 )}
                 {place.district?.translations[0] && (
-                  <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                  <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
                     {place.district.translations[0].name}
                   </p>
                 )}
@@ -315,15 +315,15 @@ export default async function RestaurantDetailPage({
     <div className="mx-auto max-w-3xl px-5 py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <Link href="/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
+      <Link href="/restaurants" className="text-sm font-medium text-(--color-dark-700) hover:underline">
         ← {t("back")}
       </Link>
 
-      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-teal-900) sm:text-4xl">
+      <h1 className="font-display mt-4 text-3xl font-semibold text-(--color-dark-900) sm:text-4xl">
         {translation.name}
       </h1>
 
-      <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+      <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
         {cuisineTags.map(({ tag }) => (
           <span key={tag.id}>{tag.translations[0]?.name ?? tag.slug}</span>
         ))}
@@ -351,7 +351,7 @@ export default async function RestaurantDetailPage({
               href={contact.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-(--color-terracotta-500) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+              className="inline-flex items-center gap-2 rounded-full bg-(--color-accent-500) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--color-accent-600)"
             >
               {t("visitWebsite")}
               <span aria-hidden>↗</span>
@@ -362,7 +362,7 @@ export default async function RestaurantDetailPage({
               href={place.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-(--color-teal-700) hover:underline"
+              className="text-sm font-medium text-(--color-dark-700) hover:underline"
             >
               {t("readSource")}
             </a>
@@ -378,7 +378,7 @@ export default async function RestaurantDetailPage({
           {otherTags.map(({ tag }) => (
             <span
               key={tag.id}
-              className="rounded-full bg-(--color-teal-50) px-3 py-1 text-xs font-medium text-(--color-teal-700)"
+              className="rounded-full bg-(--color-dark-50) px-3 py-1 text-xs font-medium text-(--color-dark-700)"
             >
               {tag.translations[0]?.name ?? tag.slug}
             </span>

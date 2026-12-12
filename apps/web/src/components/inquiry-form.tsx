@@ -20,7 +20,7 @@ interface Copy {
 }
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-(--color-ink) focus:border-(--color-teal-500) focus:outline-none";
+  "mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-(--color-ink) focus:border-(--color-dark-500) focus:outline-none";
 const labelClass = "text-xs font-semibold uppercase tracking-wide text-(--color-ink)/50";
 
 export function InquiryForm({ copy }: { copy: Copy }) {
@@ -28,7 +28,7 @@ export function InquiryForm({ copy }: { copy: Copy }) {
 
   if (state.status === "success") {
     return (
-      <p className="rounded-2xl border border-black/5 bg-white p-6 text-sm text-(--color-teal-700)">
+      <p className="rounded-2xl border border-black/5 bg-white p-6 text-sm text-(--color-dark-700)">
         {copy.success}
       </p>
     );
@@ -37,12 +37,12 @@ export function InquiryForm({ copy }: { copy: Copy }) {
   return (
     <form action={formAction} className="space-y-6">
       {state.status === "invalid" && (
-        <p className="rounded-lg bg-(--color-terracotta-100) px-4 py-2 text-sm text-(--color-terracotta-700)">
+        <p className="rounded-lg bg-(--color-accent-100) px-4 py-2 text-sm text-(--color-accent-700)">
           {copy.invalid}
         </p>
       )}
       {state.status === "error" && (
-        <p className="rounded-lg bg-(--color-terracotta-100) px-4 py-2 text-sm text-(--color-terracotta-700)">
+        <p className="rounded-lg bg-(--color-accent-100) px-4 py-2 text-sm text-(--color-accent-700)">
           {copy.error}
         </p>
       )}
@@ -88,7 +88,7 @@ export function InquiryForm({ copy }: { copy: Copy }) {
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-full bg-(--color-terracotta-500) px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600) disabled:opacity-60"
+        className="rounded-full bg-(--color-accent-500) px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-(--color-accent-600) disabled:opacity-60"
       >
         {copy.submit}
       </button>

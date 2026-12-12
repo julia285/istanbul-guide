@@ -35,7 +35,7 @@ const ISTANBUL_CENTER: [number, number] = [41.0082, 28.9784];
 function numberedIcon(position: number): L.DivIcon {
   return L.divIcon({
     className: "",
-    html: `<div style="background:#c1502e;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 13px sans-serif;box-shadow:0 1px 4px rgba(0,0,0,0.4);border:2px solid #fff;">${position}</div>`,
+    html: `<div style="background:#e0245e;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 13px sans-serif;box-shadow:0 1px 4px rgba(0,0,0,0.4);border:2px solid #fff;">${position}</div>`,
     iconSize: [26, 26],
     iconAnchor: [13, 13],
     popupAnchor: [0, -13],
@@ -65,7 +65,7 @@ export default function PlaceMapInner({ pins, route }: { pins: PlaceMapPin[]; ro
       {route && pins.length > 1 && (
         <Polyline
           positions={pins.map((pin) => [pin.lat, pin.lng] as [number, number])}
-          pathOptions={{ color: "#c1502e", weight: 3, dashArray: "6 8" }}
+          pathOptions={{ color: "#e0245e", weight: 3, dashArray: "6 8" }}
         />
       )}
       {pins.map((pin, index) => (
@@ -75,7 +75,7 @@ export default function PlaceMapInner({ pins, route }: { pins: PlaceMapPin[]; ro
           icon={route ? numberedIcon(index + 1) : DEFAULT_ICON}
         >
           <Popup>
-            <a href={pin.href} className="font-semibold text-(--color-teal-900)">
+            <a href={pin.href} className="font-semibold text-(--color-dark-900)">
               {pin.name}
             </a>
             <div className="text-xs text-(--color-ink)/50">{pin.categoryLabel}</div>

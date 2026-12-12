@@ -26,14 +26,14 @@ export default async function AdminMuseumsPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Museums</h1>
+          <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Museums</h1>
           <p className="mt-1 text-sm text-(--color-ink)/50">
             Everything published (or drafted) on the museums page.
           </p>
         </div>
         <Link
           href="/admin/museums/new"
-          className="rounded-full bg-(--color-terracotta-500) px-4 py-2 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+          className="rounded-full bg-(--color-accent-500) px-4 py-2 text-sm font-semibold text-white transition hover:bg-(--color-accent-600)"
         >
           + Add museum
         </Link>
@@ -51,7 +51,7 @@ export default async function AdminMuseumsPage() {
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-display text-base font-semibold text-(--color-teal-900)">
+                  <span className="font-display text-base font-semibold text-(--color-dark-900)">
                     {translation?.name ?? place.id}
                   </span>
                   <span
@@ -68,7 +68,7 @@ export default async function AdminMuseumsPage() {
               <form action={toggleAction}>
                 <button
                   type="submit"
-                  className="shrink-0 rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium text-(--color-ink)/70 transition hover:bg-(--color-sand-50)"
+                  className="shrink-0 rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium text-(--color-ink)/70 transition hover:bg-(--color-paper-50)"
                 >
                   {place.status === "PUBLISHED" ? "Unpublish" : "Publish"}
                 </button>

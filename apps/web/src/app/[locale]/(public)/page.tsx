@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@istanbul-guide/db";
 import { Link } from "@/i18n/navigation";
+import { EventTile } from "@/components/event-tile";
 import { EmptyState } from "@/components/empty-state";
 import { localeAlternates } from "@/lib/seo";
 
@@ -72,6 +73,7 @@ export default async function HomePage({
       take: 8,
       include: {
         translations: { where: { locale } },
+        category: true,
         district: { include: { translations: { where: { locale } } } },
       },
     })
@@ -82,28 +84,28 @@ export default async function HomePage({
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-(--color-teal-900) text-(--color-sand-50)">
+      <section className="relative overflow-hidden bg-(--color-dark-900) text-(--color-paper-50)">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 15% 20%, var(--color-terracotta-500) 0%, transparent 40%), radial-gradient(circle at 85% 75%, var(--color-teal-600) 0%, transparent 45%)",
+              "radial-gradient(circle at 15% 20%, var(--color-accent-500) 0%, transparent 40%), radial-gradient(circle at 85% 75%, var(--color-dark-600) 0%, transparent 45%)",
           }}
         />
         <div className="relative mx-auto max-w-5xl px-5 py-24 sm:py-32">
-          <p className="font-medium tracking-wide text-(--color-terracotta-500) uppercase text-sm">
+          <p className="font-medium tracking-wide text-(--color-accent-500) uppercase text-sm">
             {t("eyebrow")}
           </p>
           <h1 className="font-display mt-4 max-w-2xl text-4xl font-semibold leading-tight sm:text-5xl">
             {t("heroTitle")}
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-(--color-sand-100)/80">
+          <p className="mt-5 max-w-xl text-lg text-(--color-paper-100)/80">
             {t("heroSubtitle")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/events"
-              className="rounded-full bg-(--color-terracotta-500) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+              className="rounded-full bg-(--color-accent-500) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--color-accent-600)"
             >
               {t("exploreEvents")}
             </Link>
@@ -127,14 +129,14 @@ export default async function HomePage({
         <section className="mx-auto max-w-5xl px-5 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-(--color-teal-900)">
+              <h2 className="font-display text-2xl font-semibold text-(--color-dark-900)">
                 {tt("title")}
               </h2>
               <p className="mt-1 text-(--color-ink)/60">{tt("subtitle")}</p>
             </div>
             <Link
               href="/events"
-              className="text-sm font-semibold text-(--color-terracotta-500) hover:text-(--color-terracotta-600)"
+              className="text-sm font-semibold text-(--color-accent-500) hover:text-(--color-accent-600)"
             >
               {tt("seeAll")} →
             </Link>
@@ -165,8 +167,8 @@ export default async function HomePage({
                   href={`/?day=${offset}`}
                   className={`flex shrink-0 flex-col items-center rounded-xl px-4 py-2 text-center transition ${
                     isActive
-                      ? "bg-(--color-teal-900) text-white"
-                      : "bg-white text-(--color-ink)/70 hover:bg-(--color-teal-50)"
+                      ? "bg-(--color-dark-900) text-white"
+                      : "bg-white text-(--color-ink)/70 hover:bg-(--color-dark-50)"
                   }`}
                 >
                   <span className="text-xs font-medium uppercase tracking-wide">
@@ -185,51 +187,29 @@ export default async function HomePage({
           {todayEvents.length === 0 ? (
             <EmptyState title={tt("empty")} detail={tt("emptyDetail")} />
           ) : (
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-              {todayEvents.map((event) => {
-                const translation = event.translations[0];
-                const card = (
-                  <>
-                    <h3 className="font-display text-lg font-semibold text-(--color-teal-900)">
-                      {translation?.name ?? event.id}
-                    </h3>
-                    {translation?.description && (
-                      <p className="mt-1.5 line-clamp-2 text-sm text-(--color-ink)/60">
-                        {translation.description}
-                      </p>
-                    )}
-                    <p className="mt-3 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
-                      {new Date(event.startAt).toLocaleTimeString(locale, {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        timeZone: "Europe/Istanbul",
-                      })}
-                      {event.district?.translations[0]
-                        ? ` · ${event.district.translations[0].name}`
-                        : ""}
-                    </p>
-                  </>
-                );
-                return (
-                  <li
-                    key={event.id}
-                    className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition hover:shadow-md"
-                  >
-                    {translation?.slug ? (
-                      <Link href={`/events/${translation.slug}`}>{card}</Link>
-                    ) : (
-                      card
-                    )}
-                  </li>
-                );
-              })}
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {todayEvents.map((event) => (
+                <li key={event.id}>
+                  <EventTile
+                    locale={locale}
+                    event={{
+                      id: event.id,
+                      slug: event.translations[0]?.slug,
+                      name: event.translations[0]?.name ?? event.id,
+                      categorySlug: event.category.slug,
+                      districtName: event.district?.translations[0]?.name,
+                      startAt: event.startAt,
+                    }}
+                  />
+                </li>
+              ))}
             </ul>
           )}
         </section>
       )}
 
       <section className="mx-auto max-w-5xl px-5 py-16">
-        <h2 className="font-display text-2xl font-semibold text-(--color-teal-900)">
+        <h2 className="font-display text-2xl font-semibold text-(--color-dark-900)">
           {t("sectionsTitle")}
         </h2>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -237,10 +217,10 @@ export default async function HomePage({
             href="/events/nightlife"
             className="rounded-xl border border-black/10 bg-white px-4 py-5 text-center shadow-sm transition hover:shadow-md"
           >
-            <span className="text-sm font-medium text-(--color-teal-900)">
+            <span className="text-sm font-medium text-(--color-dark-900)">
               {s("nightlife")}
             </span>
-            <span className="mt-1 block text-xs text-(--color-terracotta-500)">
+            <span className="mt-1 block text-xs text-(--color-accent-500)">
               {locale === "tr" ? "Etkinlikleri gör" : "See what's on"}
             </span>
           </Link>
@@ -248,10 +228,10 @@ export default async function HomePage({
             href="/hidden-gems"
             className="rounded-xl border border-black/10 bg-white px-4 py-5 text-center shadow-sm transition hover:shadow-md"
           >
-            <span className="text-sm font-medium text-(--color-teal-900)">
+            <span className="text-sm font-medium text-(--color-dark-900)">
               {s("hiddenGems")}
             </span>
-            <span className="mt-1 block text-xs text-(--color-terracotta-500)">
+            <span className="mt-1 block text-xs text-(--color-accent-500)">
               {locale === "tr" ? "Mekanları gör" : "See the spots"}
             </span>
           </Link>
@@ -259,10 +239,10 @@ export default async function HomePage({
             href="/museums"
             className="rounded-xl border border-black/10 bg-white px-4 py-5 text-center shadow-sm transition hover:shadow-md"
           >
-            <span className="text-sm font-medium text-(--color-teal-900)">
+            <span className="text-sm font-medium text-(--color-dark-900)">
               {s("museums")}
             </span>
-            <span className="mt-1 block text-xs text-(--color-terracotta-500)">
+            <span className="mt-1 block text-xs text-(--color-accent-500)">
               {locale === "tr" ? "Müzeleri gör" : "See the museums"}
             </span>
           </Link>
@@ -270,10 +250,10 @@ export default async function HomePage({
             href="/guides"
             className="rounded-xl border border-black/10 bg-white px-4 py-5 text-center shadow-sm transition hover:shadow-md"
           >
-            <span className="text-sm font-medium text-(--color-teal-900)">
+            <span className="text-sm font-medium text-(--color-dark-900)">
               {s("neighborhoodGuides")}
             </span>
-            <span className="mt-1 block text-xs text-(--color-terracotta-500)">
+            <span className="mt-1 block text-xs text-(--color-accent-500)">
               {locale === "tr" ? "Rehberleri gör" : "See the guides"}
             </span>
           </Link>

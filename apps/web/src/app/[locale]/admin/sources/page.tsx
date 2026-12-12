@@ -25,7 +25,7 @@ export default async function AdminSourcesPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Data sources</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Data sources</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         What&rsquo;s actively being collected from, and whether it&rsquo;s healthy.
       </p>
@@ -35,7 +35,7 @@ export default async function AdminSourcesPage() {
           <div key={source.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-display text-lg font-semibold text-(--color-teal-900)">
+                <span className="font-display text-lg font-semibold text-(--color-dark-900)">
                   {source.name}
                 </span>
                 <span className="ml-2 text-xs text-(--color-ink)/40">{source.baseUrl}</span>
@@ -59,7 +59,7 @@ export default async function AdminSourcesPage() {
               </div>
               <div>
                 <dt className="text-xs text-(--color-ink)/40">Auto-publish</dt>
-                <dd className={source.autoPublishEnabled ? "text-(--color-ink)/70" : "font-semibold text-(--color-terracotta-600)"}>
+                <dd className={source.autoPublishEnabled ? "text-(--color-ink)/70" : "font-semibold text-(--color-accent-600)"}>
                   {source.autoPublishEnabled ? "On" : "Off (needs review)"}
                 </dd>
               </div>

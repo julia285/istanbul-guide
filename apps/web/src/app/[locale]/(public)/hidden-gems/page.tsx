@@ -38,7 +38,7 @@ export default async function HiddenGemsPage({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
-      <h1 className="font-display text-3xl font-semibold text-(--color-teal-900)">{t("title")}</h1>
+      <h1 className="font-display text-3xl font-semibold text-(--color-dark-900)">{t("title")}</h1>
       <p className="mt-2 text-(--color-ink)/60">{t("subtitle")}</p>
 
       {places.length === 0 ? (
@@ -49,7 +49,7 @@ export default async function HiddenGemsPage({
             const translation = place.translations[0];
             const card = (
               <>
-                <h2 className="font-display text-lg font-semibold text-(--color-teal-900)">
+                <h2 className="font-display text-lg font-semibold text-(--color-dark-900)">
                   {translation?.name ?? place.id}
                 </h2>
                 {translation?.description && (
@@ -60,7 +60,7 @@ export default async function HiddenGemsPage({
                 {place.addressText && (
                   <p className="mt-3 text-sm text-(--color-ink)/50">{place.addressText}</p>
                 )}
-                <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-terracotta-500)">
+                <p className="mt-1 text-xs font-medium uppercase tracking-wide text-(--color-accent-500)">
                   {place.category.translations[0]?.name ?? place.category.slug}
                   {place.district?.translations[0] ? ` · ${place.district.translations[0].name}` : ""}
                 </p>

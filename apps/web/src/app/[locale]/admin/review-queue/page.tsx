@@ -35,7 +35,7 @@ export default async function AdminReviewQueuePage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">Needs your review</h1>
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">Needs your review</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         Events and places the pipeline (or a manual curation pass) wasn&rsquo;t confident enough to
         auto-publish. Approve or reject each one.
@@ -57,7 +57,7 @@ export default async function AdminReviewQueuePage() {
               <div key={item.id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <span className="font-display text-base font-semibold text-(--color-teal-900)">
+                    <span className="font-display text-base font-semibold text-(--color-dark-900)">
                       {translation?.name ?? `(missing ${entityType} ${item.entityId})`}
                     </span>
                     <p className="mt-1 text-xs text-(--color-ink)/40">
@@ -74,7 +74,7 @@ export default async function AdminReviewQueuePage() {
                     <form action={publishAction}>
                       <button
                         type="submit"
-                        className="rounded-full bg-(--color-terracotta-500) px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+                        className="rounded-full bg-(--color-accent-500) px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-(--color-accent-600)"
                       >
                         Publish
                       </button>
@@ -82,7 +82,7 @@ export default async function AdminReviewQueuePage() {
                     <form action={rejectAction}>
                       <button
                         type="submit"
-                        className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium text-(--color-ink)/70 transition hover:bg-(--color-sand-50)"
+                        className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium text-(--color-ink)/70 transition hover:bg-(--color-paper-50)"
                       >
                         Reject
                       </button>

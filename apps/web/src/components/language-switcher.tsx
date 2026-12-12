@@ -18,7 +18,7 @@ export function LanguageSwitcher() {
             locale={locale}
             className={
               locale === currentLocale
-                ? "text-(--color-teal-900)"
+                ? "text-(--color-dark-900)"
                 : "text-(--color-ink)/40 transition hover:text-(--color-ink)/70"
             }
           >

@@ -31,7 +31,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-(--color-teal-900)">
+      <h1 className="font-display text-2xl font-semibold text-(--color-dark-900)">
         {t("dashboard")}
       </h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
@@ -43,7 +43,7 @@ export default async function AdminDashboardPage() {
             key={stat.label}
             className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm"
           >
-            <div className="font-display text-3xl font-semibold text-(--color-teal-900)">
+            <div className="font-display text-3xl font-semibold text-(--color-dark-900)">
               {stat.value}
               {stat.suffix && (
                 <span className="ml-1.5 text-sm font-normal text-(--color-ink)/40">{stat.suffix}</span>

@@ -26,7 +26,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-(--color-ink) focus:border-(--color-teal-500) focus:outline-none";
+  "mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-(--color-ink) focus:border-(--color-dark-500) focus:outline-none";
 const labelClass = "text-xs font-semibold uppercase tracking-wide text-(--color-ink)/50";
 
 export default async function NewRestaurantPage({
@@ -42,16 +42,16 @@ export default async function NewRestaurantPage({
 
   return (
     <div>
-      <Link href="/admin/restaurants" className="text-sm font-medium text-(--color-teal-700) hover:underline">
+      <Link href="/admin/restaurants" className="text-sm font-medium text-(--color-dark-700) hover:underline">
         ← Restaurants
       </Link>
-      <h1 className="font-display mt-3 text-2xl font-semibold text-(--color-teal-900)">Add a restaurant</h1>
+      <h1 className="font-display mt-3 text-2xl font-semibold text-(--color-dark-900)">Add a restaurant</h1>
       <p className="mt-1 text-sm text-(--color-ink)/50">
         Enter real, verified facts — this goes straight onto the public site.
       </p>
 
       {error && (
-        <p className="mt-4 rounded-lg bg-(--color-terracotta-100) px-4 py-2 text-sm text-(--color-terracotta-700)">
+        <p className="mt-4 rounded-lg bg-(--color-accent-100) px-4 py-2 text-sm text-(--color-accent-700)">
           {ERROR_MESSAGES[error] ?? "Something went wrong."}
         </p>
       )}
@@ -149,7 +149,7 @@ export default async function NewRestaurantPage({
 
         <button
           type="submit"
-          className="rounded-full bg-(--color-terracotta-500) px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-(--color-terracotta-600)"
+          className="rounded-full bg-(--color-accent-500) px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-(--color-accent-600)"
         >
           Save restaurant
         </button>

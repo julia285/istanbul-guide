@@ -36,7 +36,12 @@
     "subtitle": "Concerts, festivals, and things happening around the city",
     "empty": "Nothing published yet",
     "emptyDetail": "We're actively collecting events right now — check back shortly.",
-    "allCategories": "All"
+    "allCategories": "All",
+    "upNext": "Up next",
+    "tonight": "Tonight",
+    "thisWeekend": "This weekend",
+    "seeAll": "See all",
+    "tickets": "Tickets from the organizer"
   },
   "restaurants": {
     "title": "Restaurants",
